@@ -36,6 +36,13 @@ export const TRANSFER_STATUS_LABELS: Record<string, { label: string; variant: st
   CANCELLED: { label: 'Annulé', variant: 'secondary' },
 }
 
+export const WITHDRAWAL_STATUS_LABELS: Record<string, { label: string; variant: string }> = {
+  PENDING: { label: 'En attente', variant: 'warning' },
+  PROCESSING: { label: 'En cours de versement', variant: 'info' },
+  COMPLETED: { label: 'Versé', variant: 'success' },
+  REJECTED: { label: 'Refusé', variant: 'danger' },
+}
+
 export const KYC_STATUS_LABELS: Record<string, { label: string; variant: string }> = {
   NOT_SUBMITTED: { label: 'Non soumis', variant: 'secondary' },
   PENDING: { label: 'À examiner', variant: 'warning' },

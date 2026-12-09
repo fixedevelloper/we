@@ -24,6 +24,7 @@ const API_ENDPOINTS = {
     PARTIES: `${API_BASE}/admin/parties`,
     TRANSFERS: `${API_BASE}/admin/transfers`,
     TOP_UPS: `${API_BASE}/admin/top-ups`,
+    WITHDRAWALS: `${API_BASE}/admin/withdrawals`,
     BALANCE_ADJUSTMENTS: `${API_BASE}/admin/balance-adjustments`,
     USERS: `${API_BASE}/admin/users`,
     AUDIT_LOGS: `${API_BASE}/admin/audit-logs`,

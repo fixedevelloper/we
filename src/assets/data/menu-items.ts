@@ -54,6 +54,13 @@ export const MENU_ITEMS: MenuItemType[] = [
     roles: []
   },
   {
+    key: 'withdrawals',
+    label: 'Retraits',
+    icon: Wallet2,
+    url: '/withdrawals',
+    roles: []
+  },
+  {
     key: 'senders',
     label: 'Expéditeurs',
     icon: Users,
