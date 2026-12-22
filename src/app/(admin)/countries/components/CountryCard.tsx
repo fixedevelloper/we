@@ -1,4 +1,5 @@
 'use client'
+import CountryFlag from '@/components/CountryFlag'
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import React, { useMemo, useState } from 'react'
 import { Badge, Button, Card, CardHeader, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Form, Modal, Row, Table } from 'react-bootstrap'
@@ -151,7 +152,7 @@ const CountryCard: React.FC = () => {
         {editing && (
           <Form onSubmit={save}>
             <Modal.Header closeButton>
-              <Modal.Title as="h5">Modifier {editing.code}</Modal.Title>
+              <Modal.Title as="h5"><CountryFlag code={editing.code} className="me-2" />Modifier {editing.code}</Modal.Title>
             </Modal.Header>
             <Modal.Body>
               <Form.Group className="mb-3" controlId="e-name">
@@ -248,6 +249,7 @@ const CountryCard: React.FC = () => {
           <Table className="table-hover text-nowrap mb-0">
             <thead className="bg-light-subtle">
               <tr>
+                <th>Drapeau</th>
                 <th>Nom</th>
                 <th>Code</th>
                 <th>Devise</th>
@@ -258,11 +260,12 @@ const CountryCard: React.FC = () => {
             </thead>
             <tbody>
               {countries.length === 0 && (
-                <tr><td colSpan={6} className="text-center text-muted py-4">Aucun pays</td></tr>
+                <tr><td colSpan={7} className="text-center text-muted py-4">Aucun pays</td></tr>
               )}
               {countries.map((c) => (
                 <tr key={c.code}>
-                  <td>{c.flagUrl && <img src={c.flagUrl} alt="" width={24} height={16} className="me-2 rounded-1" style={{ objectFit: 'cover' }} />}{c.name}</td>
+                  <td><CountryFlag code={c.code} /></td>
+                  <td>{c.name}</td>
                   <td>{c.code}</td>
                   <td>{c.currencyCode}</td>
                   <td>{c.callingCode ? (c.callingCode.startsWith('+') ? c.callingCode : `+${c.callingCode}`) : '-'}</td>

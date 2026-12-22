@@ -1,4 +1,6 @@
 'use client'
+import CountryFlag from '@/components/CountryFlag'
+import OperatorIcon from '@/components/OperatorIcon'
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import React, { useMemo, useState } from 'react'
 import { Badge, Button, Card, CardHeader, Table } from 'react-bootstrap'
@@ -49,7 +51,7 @@ const Page: React.FC = () => {
     <Card>
       <CardHeader className="border-bottom card-tabs d-flex flex-wrap align-items-center gap-2">
         <div className="flex-grow-1">
-          <h4 className="header-title">Opérateurs mobiles · {countryName(code)}</h4>
+          <h4 className="header-title">Opérateurs mobiles · <CountryFlag code={code} size={24} className="mx-1" />{countryName(code)}</h4>
           {data && <small className="text-muted">{items.length} résultat{items.length > 1 ? 's' : ''}</small>}
         </div>
         {canReceive && (
@@ -89,7 +91,7 @@ const Page: React.FC = () => {
               )}
               {items.map((i) => (
                 <tr key={i.id}>
-                  <td>{i.name}</td><td>{i.shortCode || '-'}</td><td><Badge bg={i.supportsPayout ? 'success' : 'secondary'}>{i.supportsPayout ? 'Oui' : 'Non'}</Badge></td><td><Badge bg={i.supportsPayin ? 'success' : 'secondary'}>{i.supportsPayin ? 'Oui' : 'Non'}</Badge></td>
+                  <td><span className="d-inline-flex align-items-center gap-2"><OperatorIcon name={i.name} />{i.name}</span></td><td>{i.shortCode || '-'}</td><td><Badge bg={i.supportsPayout ? 'success' : 'secondary'}>{i.supportsPayout ? 'Oui' : 'Non'}</Badge></td><td><Badge bg={i.supportsPayin ? 'success' : 'secondary'}>{i.supportsPayin ? 'Oui' : 'Non'}</Badge></td>
                 </tr>
               ))}
             </tbody>
