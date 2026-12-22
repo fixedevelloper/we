@@ -305,7 +305,7 @@ const DetailCustomerCard: React.FC<{ customerId: string }> = ({ customerId }) =>
                 </Form.Select>
               </Col>
               <Col md={2}>
-                <Form.Control required placeholder="Montant" pattern="\\d{1,15}(\\.\\d{1,4})?" value={adjustment.amount} onChange={(e) => setAdjustment({ ...adjustment, amount: e.target.value })} />
+                <Form.Control required placeholder="Montant" pattern="\d{1,15}(\.\d{1,4})?" value={adjustment.amount} onChange={(e) => setAdjustment({ ...adjustment, amount: e.target.value })} />
               </Col>
               <Col md={2}>
                 <Form.Control placeholder="Devise (défaut)" maxLength={3} value={adjustment.currency} onChange={(e) => setAdjustment({ ...adjustment, currency: e.target.value.toUpperCase() })} />
