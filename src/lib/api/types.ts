@@ -130,5 +130,7 @@ export type Dashboard = {
   activeCustomers: number
   walletBalance: string
   pendingTopUps: number
+  /** Retraits à verser (en attente ou pris en charge). */
+  pendingWithdrawals: number
   transfersByStatus: Record<string, number>
 }

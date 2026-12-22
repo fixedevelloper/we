@@ -34,6 +34,11 @@ const RecentTransfers = ({ dashboard }: { dashboard: Dashboard }) => {
                   <b>{dashboard.pendingTopUps}</b> recharge{dashboard.pendingTopUps > 1 ? 's' : ''} en attente
                 </span>
               )}
+              {dashboard.pendingWithdrawals > 0 && (
+                <Link href="/withdrawals" className="link-warning fw-medium">
+                  <b>{dashboard.pendingWithdrawals}</b> retrait{dashboard.pendingWithdrawals > 1 ? 's' : ''} à verser
+                </Link>
+              )}
               {byStatus.map(([status, n]) => (
                 <Badge key={status} bg={TRANSFER_STATUS_LABELS[status]?.variant ?? 'secondary'}>
                   {TRANSFER_STATUS_LABELS[status]?.label ?? status} : {n.toLocaleString('fr-FR')}
