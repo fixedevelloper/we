@@ -28,7 +28,7 @@ export default withAuth(
   },
 )
 
-// Protège toutes les routes sauf l'auth, l'API NextAuth et les assets statiques
+// Protège toutes les routes sauf l'auth, la page publique de paiement d'un lien (/pay/…), l'API NextAuth et les assets statiques
 export const config = {
-  matcher: ['/((?!auth|api/auth|_next/static|_next/image|favicon.ico|images|assets).*)'],
+  matcher: ['/((?!auth|pay/|api/auth|_next/static|_next/image|favicon.ico|images|assets).*)'],
 }
