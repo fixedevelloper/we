@@ -12,7 +12,7 @@ type Setting = { key: string; value: unknown; updatedAt?: string }
 type Requirement = { platform: 'ANDROID' | 'WEB'; minimumVersion: string }
 
 /** Les paramètres connus de l'API (elle refuse toute autre clé) : libellé, aide et type de saisie. */
-const META: Record<string, { label: string; help: string; type: 'boolean' | 'amount' | 'currency' | 'requirements' }> = {
+const META: Record<string, { label: string; help: string; type: 'boolean' | 'amount' | 'currency' | 'requirements' | 'text' }> = {
   'transfer.enforce_fee_schedule': {
     label: 'Appliquer la grille tarifaire',
     help: "Si activé, un transfert est refusé quand aucune tranche de frais ne couvre son montant.",
@@ -27,6 +27,11 @@ const META: Record<string, { label: string; help: string; type: 'boolean' | 'amo
     label: 'Devise par défaut des portefeuilles',
     help: 'Code ISO à trois lettres (XAF, EUR…).',
     type: 'currency',
+  },
+  'topup.instructions': {
+    label: 'Consignes de paiement des recharges',
+    help: "Affichées au client avant l'envoi de sa preuve : numéros, comptes, nom du bénéficiaire. Vide = recharges fermées dans l'application.",
+    type: 'text',
   },
   'client.requirements': {
     label: 'Versions minimales des applications',
@@ -78,6 +83,9 @@ const SettingRow: React.FC<{ setting: Setting; onSaved: () => void }> = ({ setti
       break
     case 'currency':
       input = <Form.Control style={{ maxWidth: 120 }} maxLength={3} value={String(value ?? '')} onChange={(e) => setValue(e.target.value.toUpperCase())} />
+      break
+    case 'text':
+      input = <Form.Control as="textarea" rows={5} maxLength={1000} value={String(value ?? '')} onChange={(e) => setValue(e.target.value)} />
       break
     case 'requirements':
       input = (
