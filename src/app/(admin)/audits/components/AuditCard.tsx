@@ -6,7 +6,7 @@ import { useFetchData } from '@/hooks/useFetchData'
 import API_ENDPOINTS from '../../../(other)/api/Constant'
 import useModal from '@/hooks/useModal'
 import Paginator from '@/components/Paginator'
-import AuditPdfModal from '../AuditPdf'
+import { periodLabel, printReport } from '@/lib/print'
 import { AUDIT_ACTION_LABELS, AUDIT_ACTOR_TYPE_LABELS, AUDIT_ENTITY_LABELS, formatDateTime } from '@/lib/api/format'
 import type { Page } from '@/lib/api/types'
 
@@ -23,7 +23,6 @@ type Entry = {
 
 const AuditCard: React.FC = () => {
   const [page, setPage] = useState(0)
-  const [showPdf, setShowPdf] = useState(false)
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
   const [actor, setActor] = useState('')
@@ -32,6 +31,15 @@ const AuditCard: React.FC = () => {
   const { isOpen, className, toggleModal } = useModal()
   const { data, loading, error } = useFetchData<Page<Entry>>(API_ENDPOINTS.AUDIT_LOGS, { page, size: 20, sort: 'occurredAt,desc', from: from ? new Date(`${from}T00:00:00`).toISOString() : '', to: to ? new Date(`${to}T23:59:59.999`).toISOString() : '', actor, entityType, entityId })
   const audits = data?.content ?? []
+
+  const print = () =>
+    printReport({
+      title: "Journal d'audit",
+      scope: periodLabel(from, to),
+      total: data?.totalElements,
+      columns: [{ label: 'Date' }, { label: 'Auteur' }, { label: 'Action' }, { label: 'Objet' }, { label: 'IP' }],
+      rows: audits.map((e) => [formatDateTime(e.occurredAt), e.actor ?? AUDIT_ACTOR_TYPE_LABELS[e.actorType] ?? e.actorType, AUDIT_ACTION_LABELS[e.action] ?? e.action, `${AUDIT_ENTITY_LABELS[e.entityType] ?? e.entityType} ${e.entityId}`, e.ipAddress || '-']),
+    })
 
   return (
     <div>
@@ -45,7 +53,7 @@ const AuditCard: React.FC = () => {
           <IconifyIcon icon="ri:filter-line" className="me-1" />
           Filtrer
         </Button>
-        <button className="btn btn-outline-dark" onClick={() => setShowPdf(true)}>
+        <button className="btn btn-outline-dark" disabled={audits.length === 0} onClick={print}>
           <IconifyIcon icon="ri:printer-line" className="me-1" />
           Imprimer
         </button>
@@ -120,13 +128,6 @@ const AuditCard: React.FC = () => {
           <Button variant="primary" onClick={toggleModal}>Fermer</Button>
         </ModalFooter>
       </Modal>
-      <AuditPdfModal
-        audits={audits.map((e) => ({ id: e.id, date: formatDateTime(e.occurredAt), name: e.actor ?? AUDIT_ACTOR_TYPE_LABELS[e.actorType] ?? e.actorType, action: AUDIT_ACTION_LABELS[e.action] ?? e.action, message: `${AUDIT_ENTITY_LABELS[e.entityType] ?? e.entityType} ${e.entityId}`, ip_address: e.ipAddress ?? '' })) as any}
-        show={showPdf}
-        onClose={() => setShowPdf(false)}
-        begin_date={from}
-        end_date={to}
-      />
     </div>
   )
 }

@@ -6,7 +6,7 @@ import { useFetchData } from '@/hooks/useFetchData'
 import API_ENDPOINTS from '../../../(other)/api/Constant'
 import useModal from '@/hooks/useModal'
 import Paginator from '@/components/Paginator'
-import ConnexionPdfModal from '../ConnexionPdf'
+import { periodLabel, printReport } from '@/lib/print'
 import { formatDateTime, LOGIN_OUTCOME_LABELS } from '@/lib/api/format'
 import type { Page } from '@/lib/api/types'
 
@@ -21,12 +21,18 @@ type Entry = {
 
 const ConnexionCard: React.FC = () => {
   const [page, setPage] = useState(0)
-  const [showPdf, setShowPdf] = useState(false)
-  const [from, setFrom] = useState('')
-  const [to, setTo] = useState('')
   const { isOpen, className, toggleModal } = useModal()
   const { data, loading, error } = useFetchData<Page<Entry>>(API_ENDPOINTS.LOGIN_AUDITS, { page, size: 20, sort: 'occurredAt,desc' })
   const audits = data?.content ?? []
+
+  const print = () =>
+    printReport({
+      title: 'Connexions',
+      scope: periodLabel('', ''),
+      total: data?.totalElements,
+      columns: [{ label: 'Date' }, { label: 'E-mail' }, { label: 'Résultat' }, { label: 'IP' }, { label: 'Navigateur' }],
+      rows: audits.map((e) => [formatDateTime(e.occurredAt), e.email, LOGIN_OUTCOME_LABELS[e.outcome]?.label ?? e.outcome, e.ipAddress || '-', e.userAgent || '-']),
+    })
 
   return (
     <div>
@@ -36,7 +42,7 @@ const ConnexionCard: React.FC = () => {
           <h4 className="header-title">Connexions</h4>
           {data && <small className="text-muted">{data.totalElements} tentative{data.totalElements > 1 ? 's' : ''}</small>}
         </div>
-        <button className="btn btn-outline-dark" onClick={() => setShowPdf(true)}>
+        <button className="btn btn-outline-dark" disabled={audits.length === 0} onClick={print}>
           <IconifyIcon icon="ri:printer-line" className="me-1" />
           Imprimer
         </button>
@@ -76,13 +82,6 @@ const ConnexionCard: React.FC = () => {
         <Paginator page={page} totalPages={data?.totalPages ?? 1} onChange={setPage} />
       </CardFooter>
     </Card>
-      <ConnexionPdfModal
-        audits={audits.map((e) => ({ id: e.id, date: formatDateTime(e.occurredAt), name: e.email, status: e.outcome === 'SUCCESS' ? 'ok' : '', message: LOGIN_OUTCOME_LABELS[e.outcome]?.label ?? e.outcome, ip_address: e.ipAddress ?? '', user: null })) as any}
-        show={showPdf}
-        onClose={() => setShowPdf(false)}
-        begin_date={from}
-        end_date={to}
-      />
     </div>
   )
 }

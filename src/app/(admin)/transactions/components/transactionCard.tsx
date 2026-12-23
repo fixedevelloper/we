@@ -8,7 +8,7 @@ import API_ENDPOINTS from '../../../(other)/api/Constant'
 import React, { useEffect, useState } from 'react'
 import useModal from '../../../../hooks/useModal'
 import Paginator from '@/components/Paginator'
-import TransactionPdfModal from '../TransactionPdf'
+import { periodLabel, printReport } from '@/lib/print'
 import { formatDateTime, formatMoney, TRANSFER_KIND_LABELS, TRANSFER_STATUS_LABELS } from '@/lib/api/format'
 import type { Page, TransferSummary } from '@/lib/api/types'
 
@@ -17,7 +17,6 @@ const TransactionsCard: React.FC = () => {
   const [size, setSize] = useState(10)
   const [search, setSearch] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
-  const [showPdf, setShowPdf] = useState(false)
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
   const [status, setStatus] = useState('')
@@ -33,6 +32,32 @@ const TransactionsCard: React.FC = () => {
   useEffect(() => setPage(0), [debouncedSearch, from, to, status, size])
 
   const transactions = data?.content ?? []
+
+  const print = () => {
+    // Totaux par devise (jamais additionner des devises différentes), transferts payés uniquement.
+    const totals = new Map<string, number>()
+    transactions
+      .filter((t) => t.status === 'COMPLETED')
+      .forEach((t) => totals.set(t.sourceAmount.currency, (totals.get(t.sourceAmount.currency) ?? 0) + Number(t.sourceAmount.amount)))
+    printReport({
+      title: 'Transferts',
+      scope: [periodLabel(from, to), status && TRANSFER_STATUS_LABELS[status]?.label, debouncedSearch && `Recherche : ${debouncedSearch}`].filter(Boolean).join(' · '),
+      total: data?.totalElements,
+      columns: [{ label: 'Référence' }, { label: 'Date' }, { label: 'Type' }, { label: 'Client' }, { label: 'Bénéficiaire' }, { label: 'Envoyé', numeric: true }, { label: 'Débité', numeric: true }, { label: 'Reçu', numeric: true }, { label: 'Statut' }],
+      rows: transactions.map((t) => [
+        t.reference,
+        formatDateTime(t.createdAt),
+        TRANSFER_KIND_LABELS[t.kind] ?? t.kind,
+        t.customer?.displayName || t.senderName || '-',
+        t.beneficiaryName || '-',
+        formatMoney(t.sourceAmount),
+        formatMoney(t.totalDebit),
+        formatMoney(t.destinationAmount),
+        TRANSFER_STATUS_LABELS[t.status]?.label ?? t.status,
+      ]),
+      summary: totals.size > 0 ? `Total envoyé, transferts payés de cette liste : ${[...totals].map(([currency, amount]) => formatMoney({ amount: String(amount), currency })).join(' · ')}` : undefined,
+    })
+  }
 
   return (
     <div>
@@ -52,7 +77,7 @@ const TransactionsCard: React.FC = () => {
               <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} className="form-control ps-4" placeholder="Référence, nom..." />
               <IconifyIcon icon="ri:search-line" className="position-absolute top-50 translate-middle-y start-0 ms-2" />
             </div>
-            <button className="btn btn-outline-dark" onClick={() => setShowPdf(true)}>
+            <button className="btn btn-outline-dark" disabled={transactions.length === 0} onClick={print}>
               <IconifyIcon icon="ri:printer-line" className="me-1" />
               Imprimer
             </button>
@@ -188,7 +213,6 @@ const TransactionsCard: React.FC = () => {
         </ModalFooter>
       </Modal>
 
-      <TransactionPdfModal transactions={transactions} show={showPdf} onClose={() => setShowPdf(false)} begin_date={from} end_date={to} />
     </div>
   )
 }

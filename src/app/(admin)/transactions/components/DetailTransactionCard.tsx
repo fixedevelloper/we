@@ -5,7 +5,6 @@ import API_ENDPOINTS from '../../../(other)/api/Constant'
 import { useFetchData } from '@/hooks/useFetchData'
 import { useApi } from '@/hooks/useApi'
 import { useNotificationContext } from '@/context/useNotificationContext'
-import TransactionReceiptModal from '../TransactionReceipt'
 import Spinner from '@/components/Spinner'
 import { ApiError } from '@/lib/api/http'
 import {
@@ -26,7 +25,6 @@ const DetailTransactionCard: React.FC<{ transactionId: string }> = ({ transactio
   const api = useApi()
   const { showNotification } = useNotificationContext()
   const { data: t, loading, error, refetch } = useFetchData<any>(`${API_ENDPOINTS.TRANSFERS}/${transactionId}`)
-  const [showReceipt, setShowReceipt] = useState(false)
   const [busy, setBusy] = useState(false)
 
   // Libellés lisibles à la place des codes (pays, relation, motif, origine des fonds) ; en cas d'échec on garde les codes.
@@ -66,6 +64,28 @@ const DetailTransactionCard: React.FC<{ transactionId: string }> = ({ transactio
     const reason = window.prompt("Motif du remboursement (obligatoire). Le client est recrédité UNE seule fois :")?.trim()
     if (reason) act('Transfert remboursé', () => api.post(`${API_ENDPOINTS.TRANSFERS}/${transactionId}/refund`, { reason }))
   }
+  /** Le PDF officiel du serveur, le même que celui du client. L'onglet s'ouvre dès le clic, sinon le navigateur le bloque. */
+  const openReceipt = async () => {
+    const tab = window.open('', '_blank')
+    setBusy(true)
+    try {
+      const url = URL.createObjectURL(await api.blob(`${API_ENDPOINTS.TRANSFERS}/${transactionId}/receipt`))
+      if (tab) {
+        tab.location.href = url
+      } else {
+        const link = document.createElement('a')
+        link.href = url
+        link.download = `Recu-${t.reference}.pdf`
+        link.click()
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 60_000)
+    } catch (e) {
+      tab?.close()
+      showNotification({ message: e instanceof ApiError ? e.fullMessage : 'Reçu indisponible', variant: 'danger' })
+    } finally {
+      setBusy(false)
+    }
+  }
   const sync = () => act('Statut relu chez le fournisseur', () => api.post(`${API_ENDPOINTS.TRANSFERS}/${transactionId}/sync`, {}))
 
   const status = TRANSFER_STATUS_LABELS[t.status]
@@ -85,9 +105,9 @@ const DetailTransactionCard: React.FC<{ transactionId: string }> = ({ transactio
         </div>
         {t.failureReason && <p className="small text-danger mb-2">{t.failureReason}</p>}
         <div className="d-flex gap-2 justify-content-center flex-wrap">
-          <button className="btn btn-primary" onClick={() => setShowReceipt(true)}>
-            Voir le reçu
-          </button>
+          <Button disabled={busy} onClick={openReceipt}>
+            Voir le reçu PDF
+          </Button>
           {['PROCESSING', 'PAYOUT_PENDING'].includes(t.status) && (
             <Button variant="outline-secondary" disabled={busy} onClick={sync}>
               Relire le statut chez Wace
@@ -192,7 +212,6 @@ const DetailTransactionCard: React.FC<{ transactionId: string }> = ({ transactio
         )}
       </Row>
 
-      <TransactionReceiptModal transaction={t} show={showReceipt} onClose={() => setShowReceipt(false)} />
     </div>
   )
 }
