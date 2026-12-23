@@ -30,7 +30,7 @@ const META: Record<string, { label: string; help: string; type: 'boolean' | 'amo
   },
   'topup.instructions': {
     label: 'Consignes de paiement des recharges',
-    help: "Affichées au client avant l'envoi de sa preuve : numéros, comptes, nom du bénéficiaire. Vide = recharges fermées dans l'application.",
+    help: "Texte général affiché à tous les clients avant l'envoi de leur preuve. Les numéros se règlent pays par pays dans Moyens de paiement. Les recharges par preuve sont fermées pour un client si ce texte est vide et si son pays n'a aucun moyen de paiement.",
     type: 'text',
   },
   'topup.min_amount': {

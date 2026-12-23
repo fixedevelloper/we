@@ -54,6 +54,13 @@ export const MENU_ITEMS: MenuItemType[] = [
     roles: ['cashier']
   },
   {
+    key: 'payment-channels',
+    label: 'Moyens de paiement',
+    icon: Wallet2,
+    url: '/moyens-paiement',
+    roles: []
+  },
+  {
     key: 'agencies',
     label: 'Agences',
     icon: LucideGlobe2,

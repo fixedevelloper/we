@@ -25,6 +25,7 @@ const API_ENDPOINTS = {
     TRANSFERS: `${API_BASE}/admin/transfers`,
     TOP_UPS: `${API_BASE}/admin/top-ups`,
     CASH_DESK: `${API_BASE}/admin/cash-desk`,
+    PAYMENT_CHANNELS: `${API_BASE}/admin/payment-channels`,
     AGENCIES: `${API_BASE}/admin/agencies`,
     CASHIERS: `${API_BASE}/admin/cashiers`,
     CASH_CLOSINGS: `${API_BASE}/admin/cash-closings`,
