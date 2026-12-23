@@ -14,8 +14,8 @@ type Rate = { baseCurrency: string; quoteCurrency: string; rate: number; effecti
 
 const SOURCE_LABELS: Record<string, string> = { MANUAL: 'Saisie manuelle' }
 
-/** « 1 234,5 » → 1234.5 */
-const toRate = (raw: string) => Number(raw.replace(/\s/g, '').replace(',', '.'))
+/** « 0,00152449017 » → 0.0015244902 : l'API garde 10 décimales, on arrondit au lieu de refuser. */
+const toRate = (raw: string) => Number(Number(raw.replace(/\s/g, '').replace(',', '.')).toFixed(10))
 
 /** « 0,001524 » : jusqu'à 10 décimales utiles, sans zéros inutiles. */
 const formatRate = (n: number): string => n.toLocaleString('fr-FR', { maximumSignificantDigits: 10 })
@@ -94,6 +94,19 @@ const ExchangeRateCard: React.FC = () => {
       setEditError(err instanceof ApiError ? err.fullMessage : 'Erreur inattendue')
     } finally {
       setBusy(false)
+    }
+  }
+
+  const remove = async (r: Rate, inForce: boolean) => {
+    const effect = inForce ? '\n\nCe taux est en vigueur : le taux précédent s’appliquera de nouveau. S’il n’y en a pas, les transferts vers cette devise seront refusés.' : ''
+    if (!window.confirm(`Supprimer définitivement ce taux ?\n1 ${r.baseCurrency} = ${formatRate(r.rate)} ${r.quoteCurrency}${effect}`)) return
+    try {
+      await api.delete(`${API_ENDPOINTS.EXCHANGE_RATES}?${new URLSearchParams({ baseCurrency: r.baseCurrency, quoteCurrency: r.quoteCurrency, effectiveFrom: r.effectiveFrom })}`)
+      showNotification({ message: 'Taux supprimé', variant: 'success' })
+      if (rates.length === 1 && page > 0) setPage(page - 1)
+      else await refetch()
+    } catch (err) {
+      showNotification({ message: err instanceof ApiError ? err.fullMessage : 'Erreur inattendue', variant: 'danger' })
     }
   }
 
@@ -184,6 +197,7 @@ const ExchangeRateCard: React.FC = () => {
                           Modifier
                         </Button>
                       )}
+                      <Button size="sm" variant="outline-danger" className="ms-2" onClick={() => remove(r, status.label === 'En vigueur')}>Supprimer</Button>
                     </td>
                   </tr>
                 )

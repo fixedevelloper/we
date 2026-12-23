@@ -78,6 +78,19 @@ const GrilleTarifaireCard: React.FC = () => {
     }
   }
 
+  const remove = async (f: Fee) => {
+    const band = `${zoneName(f.pricingZoneId)}, ${formatMoney({ amount: f.minAmount, currency: f.currency })} → ${formatMoney({ amount: f.maxAmount, currency: f.currency })}`
+    const effect = state(f, today()).label === 'En vigueur' ? '\n\nLes transferts de ces montants seront refusés tant qu’aucune autre tranche ne les couvre.' : ''
+    if (!window.confirm(`Supprimer définitivement cette tranche ?\n${band}${effect}`)) return
+    try {
+      await api.delete(`${API_ENDPOINTS.FEE_SCHEDULES}/${f.id}`)
+      showNotification({ message: 'Tranche supprimée', variant: 'success' })
+      await fees.refetch()
+    } catch (err) {
+      fail(err)
+    }
+  }
+
   const openEdit = (f: Fee) => {
     setEditError(null)
     setEdit({ fee: f, minAmount: plain(f.minAmount), maxAmount: plain(f.maxAmount), percent: plain(f.percent), fixedFee: plain(f.fixedFee) })
@@ -189,7 +202,8 @@ const GrilleTarifaireCard: React.FC = () => {
                   <td><Badge bg={state(f, now).variant}>{state(f, now).label}</Badge></td>
                   <td className="text-end">
                     {(!f.effectiveTo || f.effectiveTo > now) && <Button size="sm" variant="outline-primary" onClick={() => openEdit(f)}>Modifier</Button>}
-                    {!f.effectiveTo && <Button size="sm" variant="outline-danger" className="ms-2" onClick={() => end(f)}>Clôturer</Button>}
+                    {!f.effectiveTo && <Button size="sm" variant="outline-secondary" className="ms-2" onClick={() => end(f)}>Clôturer</Button>}
+                    <Button size="sm" variant="outline-danger" className="ms-2" onClick={() => remove(f)}>Supprimer</Button>
                   </td>
                 </tr>
               ))}
