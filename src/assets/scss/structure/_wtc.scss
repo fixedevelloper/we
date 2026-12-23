@@ -303,6 +303,52 @@ html[data-bs-theme="dark"] .badge.bg-warning {
     }
 }
 
+// ---- Page légale publique
+.wtc-legal {
+    max-width: 760px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 40px 24px 64px;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--#{$prefix}body-color);
+
+    header {
+        margin-bottom: 32px;
+        padding-bottom: 24px;
+        border-bottom: 4px solid $orange;
+
+        img {
+            width: auto;
+            height: 40px;
+            margin-bottom: 28px;
+        }
+    }
+
+    h1 {
+        font-size: clamp(1.6rem, 5vw, 2.1rem);
+        color: $primary;
+    }
+
+    h2 {
+        margin: 36px 0 12px;
+        font-size: 1.2rem;
+        color: $primary;
+    }
+
+    ul {
+        padding-left: 1.25rem;
+    }
+
+    li {
+        margin-bottom: 8px;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+}
+
 // ---- Tableau de bord
 .wtc-kpi {
     height: calc(100% - #{$spacer});

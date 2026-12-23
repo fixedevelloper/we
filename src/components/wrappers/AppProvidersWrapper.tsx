@@ -2,6 +2,7 @@
 import { NotificationProvider } from '@/context/useNotificationContext'
 import { SessionProvider } from 'next-auth/react'
 import dynamic from 'next/dynamic'
+import { usePathname } from 'next/navigation'
 import { ToastContainer } from 'react-toastify'
 import { ChildrenType } from '../../types/component-props'
 import "react-toastify/dist/ReactToastify.css";
@@ -46,6 +47,8 @@ const LayoutProvider = dynamic(
 );
 
 const AppProvidersWrapper = ({ children }: ChildrenType) => {
+  // Page légale : ni session ni réglages d'affichage, et un texte présent dans le HTML même sans JavaScript.
+  if (usePathname() === '/confidentialite') return <>{children}</>
   return (
       <SessionProvider>
         <LayoutProvider>

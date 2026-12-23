@@ -194,6 +194,11 @@ const Shell = ({ children }: { children: ReactNode }) => (
         {children}
       </Card>
       <p className="text-center text-muted fs-13 mt-3 mb-0">Vérifiez le nom et le montant avant de payer.</p>
+      <p className="text-center fs-13 mt-1 mb-0">
+        <a href="/confidentialite" target="_blank" rel="noreferrer">
+          Politique de confidentialité
+        </a>
+      </p>
     </div>
   </main>
 )

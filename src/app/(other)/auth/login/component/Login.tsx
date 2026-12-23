@@ -104,6 +104,9 @@ const Login = () => {
 
               </div>
             </form>
+            <p className="text-center fs-13 mb-0">
+              <a href="/confidentialite">Politique de confidentialité</a>
+            </p>
         </div>
       </section>
     </main>
