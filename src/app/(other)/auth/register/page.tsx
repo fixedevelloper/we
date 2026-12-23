@@ -26,7 +26,7 @@ const RegisterPage = () => {
             <h4 className="fw-semibold mb-2 fs-18">Accès sur invitation</h4>
             <p className="text-muted mb-3">
               Les comptes du back-office ne se créent pas en ligne. Un administrateur vous invite depuis la page Personnel : vous
-              recevez un e-mail avec un lien pour choisir votre mot de passe, puis vous activez la double authentification.
+              recevez un e-mail avec un lien pour choisir votre mot de passe.
             </p>
             <p className="text-muted mb-4">Vous n'avez pas reçu d'invitation ? Contactez un administrateur.</p>
             <div className="d-grid mb-3">

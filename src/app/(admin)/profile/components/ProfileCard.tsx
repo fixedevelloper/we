@@ -1,5 +1,6 @@
 'use client'
 import React, { useState } from 'react'
+import Link from 'next/link'
 import { Badge, Button, Card, Col, Form, Row } from 'react-bootstrap'
 import { useFetchData } from '@/hooks/useFetchData'
 import { useApi } from '@/hooks/useApi'
@@ -18,9 +19,11 @@ const initials = (name: string) =>
 const ProfileCard: React.FC = () => {
   const api = useApi()
   const { showNotification } = useNotificationContext()
-  const { data, loading, error } = useFetchData<Me>(API_ENDPOINTS.ME)
+  const { data, loading, error, refetch } = useFetchData<Me>(API_ENDPOINTS.ME)
   const [form, setForm] = useState({ currentPassword: '', newPassword: '', confirm: '' })
   const [busy, setBusy] = useState(false)
+  const [disabling, setDisabling] = useState(false)
+  const [code, setCode] = useState('')
 
   if (loading && !data) return <p className="p-3">Chargement...</p>
   if (error || !data) return <p className="p-3 text-danger">❌ {error?.message ?? 'Profil indisponible'}</p>
@@ -36,6 +39,22 @@ const ProfileCard: React.FC = () => {
       await api.put(`${API_ENDPOINTS.ME}/password`, { currentPassword: form.currentPassword, newPassword: form.newPassword })
       showNotification({ message: 'Mot de passe modifié', variant: 'success' })
       setForm({ currentPassword: '', newPassword: '', confirm: '' })
+    } catch (err) {
+      showNotification({ message: err instanceof ApiError ? err.fullMessage : 'Erreur inattendue', variant: 'danger' })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const disableMfa = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setBusy(true)
+    try {
+      await api.delete(`${API_ENDPOINTS.ME}/mfa`, { code })
+      showNotification({ message: 'Double authentification désactivée', variant: 'success' })
+      setDisabling(false)
+      setCode('')
+      await refetch()
     } catch (err) {
       showNotification({ message: err instanceof ApiError ? err.fullMessage : 'Erreur inattendue', variant: 'danger' })
     } finally {
@@ -61,8 +80,21 @@ const ProfileCard: React.FC = () => {
             <div className="text-start border-top pt-3">
               <div className="d-flex justify-content-between">
                 <span className="text-muted">Double authentification</span>
-                {u.mfaEnabled ? <Badge bg="success">Activée</Badge> : <Badge bg="warning">À activer</Badge>}
+                {u.mfaEnabled ? <Badge bg="success">Activée</Badge> : <Badge bg="secondary">Non activée</Badge>}
               </div>
+              <p className="small text-muted mt-2 mb-3">Facultative. Un code de votre téléphone est demandé en plus du mot de passe.</p>
+              {!u.mfaEnabled && <Link href="/auth/mfa-setup" className="btn btn-outline-primary btn-sm">Activer</Link>}
+              {u.mfaEnabled && !disabling && <Button size="sm" variant="outline-secondary" onClick={() => setDisabling(true)}>Désactiver</Button>}
+              {u.mfaEnabled && disabling && (
+                <Form onSubmit={disableMfa}>
+                  <Form.Label htmlFor="mfa-code">Code à 6 chiffres de votre application</Form.Label>
+                  <Form.Control id="mfa-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} />
+                  <div className="d-flex gap-2 mt-2">
+                    <Button type="submit" size="sm" variant="danger" disabled={busy || code.length !== 6}>Désactiver</Button>
+                    <Button size="sm" variant="light" onClick={() => { setDisabling(false); setCode('') }}>Annuler</Button>
+                  </div>
+                </Form>
+              )}
             </div>
           </Card.Body>
         </Card>

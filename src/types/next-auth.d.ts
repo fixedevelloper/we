@@ -12,7 +12,7 @@ declare module "next-auth" {
         /** Rôles de l'API séparés par des virgules (ADMIN,SUPPORT...). */
         roles?: string
         photoURL?: string
-        /** Faux pour un membre du personnel qui doit encore activer la double authentification. */
+        /** Vrai si la double authentification, facultative, est activée. */
         mfaEnabled?: boolean
     }
 }

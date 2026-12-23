@@ -17,13 +17,10 @@ const AuthProtectionWrapper = ({ children }: ChildrenType) => {
     } else if (session?.error === 'RefreshTokenError') {
       // Session API terminée (refresh expiré ou révoqué) : retour à la connexion.
       signOut({ callbackUrl: `/auth/login?redirectTo=${encodeURIComponent(pathname)}` })
-    } else if (status === 'authenticated' && session?.user?.mfaEnabled === false) {
-      // Personnel sans double authentification : seul l'écran d'activation est permis.
-      push('/auth/mfa-setup')
     }
   }, [status, session, pathname, push])
 
-  if (status === 'unauthenticated' || session?.error || session?.user?.mfaEnabled === false) {
+  if (status === 'unauthenticated' || session?.error) {
     return <FallbackLoading />
   }
 

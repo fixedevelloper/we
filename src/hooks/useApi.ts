@@ -13,7 +13,7 @@ export function useApi() {
         apiFetch<T>(path, { method: 'POST', token, body, idempotencyKey }),
       put: <T,>(path: string, body?: unknown) => apiFetch<T>(path, { method: 'PUT', token, body }),
       patch: <T,>(path: string, body?: unknown) => apiFetch<T>(path, { method: 'PATCH', token, body }),
-      delete: <T,>(path: string) => apiFetch<T>(path, { method: 'DELETE', token }),
+      delete: <T,>(path: string, body?: unknown) => apiFetch<T>(path, { method: 'DELETE', token, body }),
       blob: (path: string) => apiBlob(path, token ?? ''),
       token,
     }),

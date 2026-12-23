@@ -116,7 +116,7 @@ const EmployeeCard: React.FC = () => {
                       {STAFF_ROLES.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
                     </Form.Select>
                   </td>
-                  <td>{u.mfaEnabled ? <Badge bg="success">active</Badge> : <Badge bg="warning">à activer</Badge>}</td>
+                  <td>{u.mfaEnabled ? <Badge bg="success">active</Badge> : <Badge bg="secondary">non activée</Badge>}</td>
                   <td>{formatDateTime(u.lastLoginAt)}</td>
                   <td><Badge bg={STAFF_STATUS_LABELS[u.status]?.variant}>{STAFF_STATUS_LABELS[u.status]?.label ?? u.status}</Badge></td>
                   <td className="text-end">

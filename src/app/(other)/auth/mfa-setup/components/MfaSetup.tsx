@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { Button, Card, Col, Row } from 'react-bootstrap'
-import { signOut, useSession } from 'next-auth/react'
+import Link from 'next/link'
+import { useSession } from 'next-auth/react'
 import QRCode from 'qrcode'
 import API_ENDPOINTS from '@/app/(other)/api/Constant'
 import { API_ORIGIN, ApiError, apiFetch } from '@/lib/api/http'
@@ -20,8 +21,8 @@ const describe = (e: unknown): string =>
       : 'Erreur inattendue'
 
 /**
- * Activation de la double authentification, obligatoire pour le personnel. Le compte n'a, avant cela, qu'un jeton limité à
- * cette opération : une fois le code confirmé, il faut se reconnecter pour obtenir un jeton complet.
+ * Activation facultative de la double authentification, ouverte depuis le profil. La session en cours reste valable ; le
+ * code sera demandé à la prochaine connexion.
  */
 const MfaSetup = () => {
   const { data: session, status } = useSession()
@@ -66,13 +67,13 @@ const MfaSetup = () => {
             <h4 className="fw-semibold mb-2 fs-18">Activer la double authentification</h4>
             {done ? (
               <>
-                <p className="text-muted">Double authentification activée. Reconnectez-vous pour continuer.</p>
-                <Button onClick={() => signOut({ callbackUrl: '/auth/login' })}>Se reconnecter</Button>
+                <p className="text-muted">Double authentification activée. Le code vous sera demandé à la prochaine connexion.</p>
+                <Link href="/profile" className="btn btn-primary">Retour au profil</Link>
               </>
             ) : (
               <>
                 <p className="text-muted">
-                  La double authentification est obligatoire pour le personnel. Scannez ce code avec une application
+                  Votre compte sera protégé même si votre mot de passe est volé. Scannez ce code avec une application
                   d'authentification (Google Authenticator, Authy...), puis saisissez le code à 6 chiffres.
                 </p>
                 {qr && <img src={qr} alt="QR code" width={220} height={220} className="mx-auto mb-2" />}
@@ -93,9 +94,9 @@ const MfaSetup = () => {
                 <Button disabled={busy || code.length !== 6 || !enrollment} onClick={confirm}>
                   Confirmer
                 </Button>
-                <Button variant="link" onClick={() => signOut({ callbackUrl: '/auth/login' })}>
+                <Link href="/profile" className="btn btn-link">
                   Annuler
-                </Button>
+                </Link>
               </>
             )}
           </Card>
