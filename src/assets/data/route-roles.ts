@@ -11,16 +11,30 @@
  *   { prefix: '/audits', roles: ['admin', 'support'] },
  */
 /**
- * Rôles du personnel (valeurs de l'API : SUPPORT, ADMIN, SUPER_ADMIN, comparées en minuscules). Le détail des droits est
+ * Rôles du personnel (valeurs de l'API : CASHIER, SUPPORT, ADMIN, SUPER_ADMIN, comparées en minuscules). Le détail des droits est
  * appliqué par l'API (permissions) : l'interface masque seulement ce que l'API refuserait.
  */
-export const BACKOFFICE_ROLES = ['support', 'admin', 'super_admin']
+export const BACKOFFICE_ROLES = ['cashier', 'support', 'admin', 'super_admin']
 
 /** Vrai si l'utilisateur a au moins un rôle d'administration. */
 export const isBackofficeUser = (userRoles: unknown): boolean =>
   parseRoles(userRoles).some((r) => BACKOFFICE_ROLES.includes(r))
 
-export const ROUTE_ROLES: Array<{ prefix: string; roles: string[] }> = []
+export const ROUTE_ROLES: Array<{ prefix: string; roles: string[] }> = [{ prefix: '/guichet', roles: ['cashier'] }]
+
+/** Seules pages d'un caissier sans autre rôle. */
+const CASHIER_PAGES = ['/guichet', '/profile', '/errors']
+
+const isUnder = (pathname: string, prefix: string): boolean => pathname === prefix || pathname.startsWith(prefix + '/')
+
+/** Vrai si le guichet est tout ce que cette personne peut utiliser. */
+export const isCashierOnly = (userRoles: unknown): boolean => {
+  const staff = parseRoles(userRoles).filter((r) => BACKOFFICE_ROLES.includes(r))
+  return staff.length > 0 && staff.every((r) => r === 'cashier')
+}
+
+/** Page d'arrivée après la connexion. */
+export const homeOf = (userRoles: unknown): string => (isCashierOnly(userRoles) ? '/guichet' : '/dashboard')
 
 export const parseRoles = (value: unknown): string[] =>
   typeof value === 'string'
@@ -31,6 +45,7 @@ export const parseRoles = (value: unknown): string[] =>
 
 /** Vrai si la route n'est pas restreinte, ou si l'un des rôles de l'utilisateur est autorisé. */
 export const isRoleAllowed = (pathname: string, userRoles: unknown): boolean => {
+  if (isCashierOnly(userRoles) && !CASHIER_PAGES.some((p) => isUnder(pathname, p))) return false
   const rule = ROUTE_ROLES.find(
     ({ prefix }) => pathname === prefix || pathname.startsWith(prefix.endsWith('/') ? prefix : prefix + '/'),
   )

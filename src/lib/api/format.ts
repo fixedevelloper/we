@@ -88,11 +88,13 @@ export const TOPUP_STATUS_LABELS: Record<string, { label: string; variant: strin
   FAILED: { label: 'Échouée', variant: 'danger' },
   CANCELLED: { label: 'Annulée', variant: 'secondary' },
   REJECTED: { label: 'Refusée', variant: 'danger' },
+  REVERSED: { label: 'Annulée après crédit', variant: 'dark' },
 }
 
 export const TOPUP_METHOD_LABELS: Record<string, string> = {
   WACE_MOBILE_MONEY: 'Mobile money (Wace)',
   MANUAL_PROOF: 'Preuve de paiement',
+  AGENCY_CASH: 'Espèces en agence',
   LEGACY: 'Ancien système',
 }
 
@@ -119,6 +121,7 @@ export const WALLET_STATUS_LABELS: Record<string, string> = { ACTIVE: 'Actif', F
 
 export const ROLE_LABELS: Record<string, string> = {
   CUSTOMER: 'Client',
+  CASHIER: 'Caissier',
   SUPPORT: 'Support',
   ADMIN: 'Administrateur',
   SUPER_ADMIN: 'Super administrateur',

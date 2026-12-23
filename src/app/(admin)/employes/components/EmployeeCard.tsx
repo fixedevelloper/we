@@ -14,7 +14,7 @@ import { formatDateTime, ROLE_LABELS, STAFF_STATUS_LABELS } from '@/lib/api/form
 import type { Page, Role } from '@/lib/api/types'
 
 type StaffUser = { id: string; email: string; displayName: string; roles: Role[]; status: 'PENDING_VERIFICATION' | 'ACTIVE' | 'SUSPENDED'; mfaEnabled?: boolean; lastLoginAt?: string }
-const STAFF_ROLES: Role[] = ['SUPPORT', 'ADMIN', 'SUPER_ADMIN']
+const STAFF_ROLES: Role[] = ['CASHIER', 'SUPPORT', 'ADMIN', 'SUPER_ADMIN']
 
 /** Comptes du personnel (permission USER_MANAGE) : invitation par e-mail, rôles, suspension, réinitialisation de la 2FA. */
 const EmployeeCard: React.FC = () => {

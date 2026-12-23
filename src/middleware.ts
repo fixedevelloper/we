@@ -1,13 +1,13 @@
 import { withAuth } from 'next-auth/middleware'
 import { NextResponse } from 'next/server'
-import { isBackofficeUser, isRoleAllowed } from '@/assets/data/route-roles'
+import { homeOf, isBackofficeUser, isRoleAllowed } from '@/assets/data/route-roles'
 
 export default withAuth(
   function middleware(request) {
     const { pathname } = request.nextUrl
 
     if (pathname === '/') {
-      return NextResponse.redirect(new URL('/dashboard', request.url))
+      return NextResponse.redirect(new URL(homeOf(request.nextauth?.token?.roles), request.url))
     }
 
     // Le back-office est réservé au personnel (l'API refuse de toute façon les autres).
@@ -18,7 +18,7 @@ export default withAuth(
     // Contrôle de rôle côté serveur (voir assets/data/route-roles.ts)
     const roles = request.nextauth?.token?.roles
     if (!isRoleAllowed(pathname, roles)) {
-      return NextResponse.redirect(new URL('/dashboard', request.url))
+      return NextResponse.redirect(new URL(homeOf(roles), request.url))
     }
 
     return NextResponse.next()

@@ -12,7 +12,7 @@ type Setting = { key: string; value: unknown; updatedAt?: string }
 type Requirement = { platform: 'ANDROID' | 'WEB'; minimumVersion: string }
 
 /** Les paramètres connus de l'API (elle refuse toute autre clé) : libellé, aide et type de saisie. */
-const META: Record<string, { label: string; help: string; type: 'boolean' | 'amount' | 'currency' | 'requirements' | 'text' }> = {
+const META: Record<string, { label: string; help: string; type: 'boolean' | 'amount' | 'currency' | 'requirements' | 'text' | 'line' }> = {
   'transfer.enforce_fee_schedule': {
     label: 'Appliquer la grille tarifaire',
     help: "Si activé, un transfert est refusé quand aucune tranche de frais ne couvre son montant.",
@@ -32,6 +32,31 @@ const META: Record<string, { label: string; help: string; type: 'boolean' | 'amo
     label: 'Consignes de paiement des recharges',
     help: "Affichées au client avant l'envoi de sa preuve : numéros, comptes, nom du bénéficiaire. Vide = recharges fermées dans l'application.",
     type: 'text',
+  },
+  'topup.min_amount': {
+    label: 'Recharge par preuve : montant minimum',
+    help: '0 = pas de minimum.',
+    type: 'amount',
+  },
+  'topup.max_amount': {
+    label: 'Recharge par preuve : montant maximum',
+    help: '0 = pas de maximum.',
+    type: 'amount',
+  },
+  'topup.cash_max_per_operation': {
+    label: 'Caissier : plafond par opération',
+    help: 'Au-dessus, un responsable valide avant le crédit. 0 = tout est validé.',
+    type: 'amount',
+  },
+  'topup.cash_max_per_day': {
+    label: 'Caissier : plafond sur 24 heures',
+    help: "Total qu'un caissier peut créditer seul. Au-dessus, un responsable valide.",
+    type: 'amount',
+  },
+  'topup.alert_email': {
+    label: 'E-mail des alertes de recharge',
+    help: "Reçoit un message à chaque recharge à valider. Vide = pas d'alerte.",
+    type: 'line',
   },
   'client.requirements': {
     label: 'Versions minimales des applications',
@@ -83,6 +108,9 @@ const SettingRow: React.FC<{ setting: Setting; onSaved: () => void }> = ({ setti
       break
     case 'currency':
       input = <Form.Control style={{ maxWidth: 120 }} maxLength={3} value={String(value ?? '')} onChange={(e) => setValue(e.target.value.toUpperCase())} />
+      break
+    case 'line':
+      input = <Form.Control style={{ maxWidth: 360 }} type="email" maxLength={190} value={String(value ?? '')} onChange={(e) => setValue(e.target.value.trim())} />
       break
     case 'text':
       input = <Form.Control as="textarea" rows={5} maxLength={1000} value={String(value ?? '')} onChange={(e) => setValue(e.target.value)} />

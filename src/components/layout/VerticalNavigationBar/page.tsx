@@ -4,11 +4,13 @@ import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import SimplebarReactClient from '@/components/wrappers/SimplebarReactClient'
 import { useLayoutContext } from '@/context/useLayoutContext'
 import { getMenuItems } from '@/helpers/Manu'
+import { useSession } from 'next-auth/react'
 import { Suspense } from 'react'
 import AppMenu from './components/AppMenu'
 
 const VerticalNavigationBar = () => {
-  const menuItems = getMenuItems()
+  const { data: session } = useSession()
+  const menuItems = getMenuItems(session?.user?.roles)
 
   const { toggleBackdrop } = useLayoutContext()
   return (

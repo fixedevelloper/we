@@ -1,6 +1,6 @@
 /** Types du contrat OpenAPI utilisés par le back-office (sous-ensemble). */
 
-export type Role = 'CUSTOMER' | 'SUPPORT' | 'ADMIN' | 'SUPER_ADMIN'
+export type Role = 'CUSTOMER' | 'CASHIER' | 'SUPPORT' | 'ADMIN' | 'SUPER_ADMIN'
 
 export type Money = { amount: string; currency: string }
 

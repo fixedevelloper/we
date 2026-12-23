@@ -15,7 +15,7 @@ import type { Money, Page } from '@/lib/api/types'
 type TopUp = {
   id: string
   reference: string
-  method: 'WACE_MOBILE_MONEY' | 'MANUAL_PROOF' | 'LEGACY'
+  method: 'WACE_MOBILE_MONEY' | 'MANUAL_PROOF' | 'AGENCY_CASH' | 'LEGACY'
   amount: Money
   status: string
   failureReason?: string
@@ -23,6 +23,10 @@ type TopUp = {
   completedAt?: string
   customer?: { id?: string; displayName?: string }
   proofDownloadUrl?: string
+  paymentChannel?: string
+  paymentReference?: string
+  agencyName?: string
+  cashierName?: string
 }
 
 /** Recharges des portefeuilles : le personnel examine les preuves de paiement manuelles (approbation = crédit du portefeuille). */
@@ -57,6 +61,21 @@ const RechargesCard: React.FC = () => {
     try {
       await api.post(`${API_ENDPOINTS.TOP_UPS}/${t.id}/${approve ? 'approve' : 'reject'}`, body)
       showNotification({ message: approve ? 'Recharge approuvée' : 'Recharge refusée', variant: 'success' })
+      await refetch()
+    } catch (e) {
+      showNotification({ message: e instanceof ApiError ? e.fullMessage : 'Erreur inattendue', variant: 'danger' })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const reverse = async (t: TopUp) => {
+    const reason = window.prompt(`Annuler la recharge ${t.reference} (${formatMoney(t.amount)}) et retirer ce montant du compte du client ? Motif :`)?.trim()
+    if (!reason) return
+    setBusy(true)
+    try {
+      await api.post(`${API_ENDPOINTS.TOP_UPS}/${t.id}/reverse`, { reason })
+      showNotification({ message: 'Recharge annulée', variant: 'success' })
       await refetch()
     } catch (e) {
       showNotification({ message: e instanceof ApiError ? e.fullMessage : 'Erreur inattendue', variant: 'danger' })
@@ -125,7 +144,12 @@ const RechargesCard: React.FC = () => {
                   <td>{t.reference}</td>
                   <td>{formatDateTime(t.createdAt)}</td>
                   <td>{formatDateTime(t.completedAt)}</td>
-                  <td>{TOPUP_METHOD_LABELS[t.method] ?? t.method}</td>
+                  <td>
+                    {TOPUP_METHOD_LABELS[t.method] ?? t.method}
+                    {(t.agencyName || t.paymentChannel || t.paymentReference) && (
+                      <div className="small text-muted">{[t.agencyName, t.cashierName, t.paymentChannel, t.paymentReference].filter(Boolean).join(' · ')}</div>
+                    )}
+                  </td>
                   <td>{t.customer?.displayName || '-'}</td>
                   <td>{formatMoney(t.amount)}</td>
                   <td>
@@ -138,7 +162,7 @@ const RechargesCard: React.FC = () => {
                         Preuve
                       </a>
                     )}
-                    {t.method === 'MANUAL_PROOF' && t.status === 'PENDING' && (
+                    {(t.method === 'MANUAL_PROOF' || t.method === 'AGENCY_CASH') && t.status === 'PENDING' && (
                       <>
                         <Button size="sm" variant="success" className="me-1" disabled={busy} onClick={() => decide(t, true)}>
                           Approuver
@@ -147,6 +171,11 @@ const RechargesCard: React.FC = () => {
                           Refuser
                         </Button>
                       </>
+                    )}
+                    {t.method === 'AGENCY_CASH' && t.status === 'COMPLETED' && (
+                      <Button size="sm" variant="outline-danger" disabled={busy} onClick={() => reverse(t)}>
+                        Annuler
+                      </Button>
                     )}
                   </td>
                 </tr>

@@ -47,6 +47,20 @@ export const MENU_ITEMS: MenuItemType[] = [
     roles: []
   },
   {
+    key: 'cash-desk',
+    label: 'Guichet',
+    icon: Wallet2,
+    url: '/guichet',
+    roles: ['cashier']
+  },
+  {
+    key: 'agencies',
+    label: 'Agences',
+    icon: LucideGlobe2,
+    url: '/agences',
+    roles: []
+  },
+  {
     key: 'adjustments',
     label: 'Ajustements de solde',
     icon: Wallet2,

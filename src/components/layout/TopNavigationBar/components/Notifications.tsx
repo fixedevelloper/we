@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Badge, Dropdown, DropdownMenu, DropdownToggle } from 'react-bootstrap'
 import { useSession } from 'next-auth/react'
 import API_ENDPOINTS from '@/app/(other)/api/Constant'
+import { isCashierOnly } from '@/assets/data/route-roles'
 import { apiFetch } from '@/lib/api/http'
 import type { Page } from '@/lib/api/types'
 
@@ -21,7 +22,8 @@ const REFRESH_MS = 60_000
 
 const Notifications = () => {
   const { data: session } = useSession()
-  const token = session?.accessToken
+  // Un caissier n'a rien à traiter ici : l'API lui refuserait ces listes.
+  const token = isCashierOnly(session?.user?.roles) ? undefined : session?.accessToken
   const [counts, setCounts] = useState<Record<string, number>>({})
   const [loaded, setLoaded] = useState(false)
 

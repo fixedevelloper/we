@@ -1,8 +1,12 @@
+import { isCashierOnly, parseRoles } from '@/assets/data/route-roles'
 import { HORIZONTAL_MENU_ITEM, MENU_ITEMS } from '../assets/data/menu-items'
 import { MenuItemType } from '../types/menu'
 
-export const getMenuItems = (): MenuItemType[] => {
-  return MENU_ITEMS
+/** Menu utile à cette personne : l'API refuse de toute façon le reste. */
+export const getMenuItems = (userRoles: unknown): MenuItemType[] => {
+  const roles = parseRoles(userRoles)
+  if (isCashierOnly(userRoles)) return MENU_ITEMS.filter((item) => item.roles?.includes('cashier'))
+  return MENU_ITEMS.filter((item) => !item.roles?.length || item.roles.some((r) => roles.includes(r)))
 }
 export const getHorizontalMenuItems = (): MenuItemType[] => {
   return HORIZONTAL_MENU_ITEM
