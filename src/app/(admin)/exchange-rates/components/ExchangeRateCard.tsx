@@ -1,6 +1,6 @@
 'use client'
 import React, { useMemo, useState } from 'react'
-import { Badge, Button, Card, CardFooter, CardHeader, Col, Form, Row, Table } from 'react-bootstrap'
+import { Alert, Badge, Button, Card, CardFooter, CardHeader, Col, Form, Modal, Row, Table } from 'react-bootstrap'
 import { useFetchData } from '@/hooks/useFetchData'
 import { useApi } from '@/hooks/useApi'
 import { useNotificationContext } from '@/context/useNotificationContext'
@@ -14,18 +14,24 @@ type Rate = { baseCurrency: string; quoteCurrency: string; rate: number; effecti
 
 const SOURCE_LABELS: Record<string, string> = { MANUAL: 'Saisie manuelle' }
 
+/** « 1 234,5 » → 1234.5 */
+const toRate = (raw: string) => Number(raw.replace(/\s/g, '').replace(',', '.'))
+
 /** « 0,001524 » : jusqu'à 10 décimales utiles, sans zéros inutiles. */
 const formatRate = (n: number): string => n.toLocaleString('fr-FR', { maximumSignificantDigits: 10 })
 
 /**
  * Taux de change : chaque publication ajoute une ligne datée (jamais de modification), le taux appliqué à un instant
- * donné étant le dernier dont la date d'effet est passée. Une date future programme un changement.
+ * donné étant le dernier dont la date d'effet est passée. Une date future programme un changement. « Modifier » publie
+ * donc un nouveau taux pour la paire ; seul un taux pas encore en vigueur est corrigé sur place.
  */
 const ExchangeRateCard: React.FC = () => {
   const api = useApi()
   const { showNotification } = useNotificationContext()
   const [page, setPage] = useState(0)
   const [busy, setBusy] = useState(false)
+  const [edit, setEdit] = useState<{ rate: Rate; value: string; upcoming: boolean } | null>(null)
+  const [editError, setEditError] = useState<string | null>(null)
   const [form, setForm] = useState({ baseCurrency: '', quoteCurrency: '', rate: '', effectiveFrom: '' })
   const { data, loading, error, refetch } = useFetchData<Page<Rate>>(API_ENDPOINTS.EXCHANGE_RATES, { page, size: 20, sort: 'effectiveFrom,desc' })
   const countries = useFetchData<Country[]>(API_ENDPOINTS.COUNTRIES)
@@ -56,7 +62,7 @@ const ExchangeRateCard: React.FC = () => {
       await api.post(API_ENDPOINTS.EXCHANGE_RATES, {
         baseCurrency: form.baseCurrency,
         quoteCurrency: form.quoteCurrency,
-        rate: Number(form.rate.replace(',', '.')),
+        rate: toRate(form.rate),
         effectiveFrom: form.effectiveFrom ? new Date(form.effectiveFrom).toISOString() : undefined,
       })
       showNotification({ message: 'Taux publié', variant: 'success' })
@@ -70,7 +76,28 @@ const ExchangeRateCard: React.FC = () => {
     }
   }
 
-  const invalid = !form.baseCurrency || !form.quoteCurrency || form.baseCurrency === form.quoteCurrency || !(Number(form.rate.replace(',', '.')) > 0)
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!edit) return
+    setBusy(true)
+    setEditError(null)
+    const { baseCurrency, quoteCurrency, effectiveFrom } = edit.rate
+    const body = { baseCurrency, quoteCurrency, rate: toRate(edit.value) }
+    try {
+      if (edit.upcoming) await api.put(API_ENDPOINTS.EXCHANGE_RATES, { ...body, effectiveFrom })
+      else await api.post(API_ENDPOINTS.EXCHANGE_RATES, body)
+      setEdit(null)
+      showNotification({ message: 'Taux modifié', variant: 'success' })
+      setPage(0)
+      await refetch()
+    } catch (err) {
+      setEditError(err instanceof ApiError ? err.fullMessage : 'Erreur inattendue')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const invalid = !form.baseCurrency || !form.quoteCurrency || form.baseCurrency === form.quoteCurrency || !(toRate(form.rate) > 0)
 
   return (
     <Card>
@@ -126,11 +153,12 @@ const ExchangeRateCard: React.FC = () => {
                 <th>En vigueur depuis</th>
                 <th>Source</th>
                 <th>Statut</th>
+                <th className="text-end">Action</th>
               </tr>
             </thead>
             <tbody>
               {rates.length === 0 && (
-                <tr><td colSpan={6} className="text-center text-muted py-4">Aucun taux publié</td></tr>
+                <tr><td colSpan={7} className="text-center text-muted py-4">Aucun taux publié</td></tr>
               )}
               {rates.map((r) => {
                 const pair = `${r.baseCurrency}/${r.quoteCurrency}`
@@ -143,6 +171,20 @@ const ExchangeRateCard: React.FC = () => {
                     <td>{formatDateTime(r.effectiveFrom)}</td>
                     <td>{r.source ? (SOURCE_LABELS[r.source] ?? r.source) : '-'}</td>
                     <td><Badge bg={status.variant}>{status.label}</Badge></td>
+                    <td className="text-end">
+                      {status.label !== 'Remplacé' && (
+                        <Button
+                          size="sm"
+                          variant="outline-primary"
+                          onClick={() => {
+                            setEditError(null)
+                            setEdit({ rate: r, value: formatRate(r.rate), upcoming: status.label === 'À venir' })
+                          }}
+                        >
+                          Modifier
+                        </Button>
+                      )}
+                    </td>
                   </tr>
                 )
               })}
@@ -153,6 +195,30 @@ const ExchangeRateCard: React.FC = () => {
       <CardFooter>
         <Paginator page={page} totalPages={data?.totalPages ?? 1} onChange={setPage} />
       </CardFooter>
+      <Modal show={edit !== null} onHide={() => !busy && setEdit(null)} centered>
+        <Form onSubmit={save}>
+          <Modal.Header closeButton>
+            <Modal.Title as="h5">Modifier le taux</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            {editError && <Alert variant="danger" className="py-2">{editError}</Alert>}
+            {edit && (
+              <>
+                <Form.Label htmlFor="edit-rate">1 {edit.rate.baseCurrency} = … {edit.rate.quoteCurrency}</Form.Label>
+                <Form.Control id="edit-rate" required autoFocus inputMode="decimal" value={edit.value} onChange={(e) => setEdit({ ...edit, value: e.target.value })} />
+                {toRate(edit.value) > 0 && <Form.Text className="d-block">Soit 1 {edit.rate.quoteCurrency} = {formatRate(1 / toRate(edit.value))} {edit.rate.baseCurrency}</Form.Text>}
+                <Form.Text className="d-block mt-3">
+                  {edit.upcoming ? `Appliqué à partir du ${formatDateTime(edit.rate.effectiveFrom)}.` : 'Appliqué tout de suite aux nouveaux transferts. L’ancien taux reste dans l’historique.'}
+                </Form.Text>
+              </>
+            )}
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="light" disabled={busy} onClick={() => setEdit(null)}>Annuler</Button>
+            <Button type="submit" disabled={busy || !edit || !(toRate(edit.value) > 0)}>Enregistrer</Button>
+          </Modal.Footer>
+        </Form>
+      </Modal>
     </Card>
   )
 }
