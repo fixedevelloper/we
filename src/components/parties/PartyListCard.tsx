@@ -52,7 +52,7 @@ const PartyListCard: React.FC<{ role: 'SENDER' | 'BENEFICIARY'; customerId?: str
             className="form-control ps-4"
             placeholder="Rechercher..."
           />
-          <IconifyIcon icon="ti:search" className="ti position-absolute top-50 translate-middle-y start-0 ms-2" />
+          <IconifyIcon icon="ri:search-line" className="position-absolute top-50 translate-middle-y start-0 ms-2" />
         </div>
       </CardHeader>
 
@@ -100,7 +100,7 @@ const PartyListCard: React.FC<{ role: 'SENDER' | 'BENEFICIARY'; customerId?: str
                   </td>
                   <td className="text-center pe-3">
                     <Dropdown>
-                      <DropdownToggle className="btn btn-light btn-sm">⋮</DropdownToggle>
+                      <DropdownToggle variant="light" size="sm">Actions</DropdownToggle>
                       <DropdownMenu>
                         <DropdownItem as={Link} href={`/${base}/${p.id}`}>
                           Détails et modification

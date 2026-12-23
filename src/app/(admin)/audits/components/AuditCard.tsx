@@ -46,7 +46,7 @@ const AuditCard: React.FC = () => {
           Filtrer
         </Button>
         <button className="btn btn-outline-dark" onClick={() => setShowPdf(true)}>
-          <IconifyIcon icon="ri:print-line" className="me-1" />
+          <IconifyIcon icon="ri:printer-line" className="me-1" />
           Imprimer
         </button>
       </CardHeader>

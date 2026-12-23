@@ -4,20 +4,20 @@ import { formatMoney } from '@/lib/api/format'
 import type { Dashboard } from '@/lib/api/types'
 import ReactApexChart from 'react-apexcharts'
 import { Card, CardBody, Col, Row } from 'react-bootstrap'
-import { amountOf, seriesOf, sparkline } from '../data'
+import { ACCENT, amountOf, BRAND, seriesOf, sparkline } from '../data'
 
 /** Évolution par rapport au mois précédent ; sans point de comparaison (mois précédent à zéro) on ne l'invente pas. */
 const Delta = ({ current, previous }: { current: number; previous: number }) => {
-  if (previous === 0) return <span className="text-nowrap">Pas de mois précédent à comparer</span>
+  if (previous === 0) return <span className="text-nowrap">Aucune activité le mois dernier</span>
   const pct = ((current - previous) / previous) * 100
   const up = pct >= 0
   return (
     <>
       <span className={`${up ? 'text-success' : 'text-danger'} me-1`}>
-        <IconifyIcon icon={up ? 'ri:arrow-up-line' : 'ri:arrow-down-line'} style={{ marginBottom: '5px', marginRight: '5px' }} />
+        <IconifyIcon icon={up ? 'ri:arrow-up-line' : 'ri:arrow-down-line'} className="me-1" />
         {Math.abs(pct).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %
       </span>
-      <span className="text-nowrap">vs mois précédent</span>
+      <span className="text-nowrap">par rapport au mois dernier</span>
     </>
   )
 }
@@ -30,68 +30,51 @@ const Stat = ({ dashboard }: { dashboard: Dashboard }) => {
 
   const cards = [
     {
-      title: 'Transferts (ce mois)',
+      title: 'Transferts',
       value: money(last.transferVolume),
       current: amountOf(last.transferVolume),
       previous: prev ? amountOf(prev.transferVolume) : 0,
-      icon: 'solar:wallet-bold-duotone',
-      tone: 'success',
-      color: '#5ecca7',
+      color: BRAND,
       series: seriesOf(months, 'transferVolume'),
     },
     {
-      title: 'Recharges (ce mois)',
+      title: 'Recharges',
       value: money(last.topUpVolume),
       current: amountOf(last.topUpVolume),
       previous: prev ? amountOf(prev.topUpVolume) : 0,
-      icon: 'solar:cart-bold-duotone',
-      tone: 'info',
-      color: '#348cd4',
+      color: ACCENT,
       series: seriesOf(months, 'topUpVolume'),
     },
     {
-      title: 'Nouveaux clients (ce mois)',
+      title: 'Nouveaux clients',
       value: last.newCustomers.toLocaleString('fr-FR'),
       current: last.newCustomers,
       previous: prev?.newCustomers ?? 0,
-      icon: 'solar:user-bold-duotone',
-      tone: 'warning',
-      color: '#f9c222',
+      color: '#7a8aa0',
       series: seriesOf(months, 'newCustomers'),
     },
     {
-      title: 'Frais perçus (ce mois)',
+      title: 'Frais perçus',
       value: money(last.fees),
       current: amountOf(last.fees),
       previous: prev ? amountOf(prev.fees) : 0,
-      icon: 'solar:graph-up-bold-duotone',
-      tone: 'primary',
-      color: '#f36977',
+      color: BRAND,
       series: seriesOf(months, 'fees'),
     },
   ]
 
   return (
-    <Row className="row-cols-xxl-4 row-cols-md-2 row-cols-1">
+    <Row className="row-cols-xl-4 row-cols-sm-2 row-cols-1">
       {cards.map((c) => {
         const options = sparkline(c.title, c.color, c.series)
         return (
           <Col key={c.title}>
-            <Card>
+            <Card className="wtc-kpi overflow-hidden">
               <CardBody>
-                <div className="d-flex align-items-start gap-2 justify-content-between">
-                  <div>
-                    <h5 className="text-muted fs-13 fw-bold text-uppercase">{c.title}</h5>
-                    <h3 className="mt-2 mb-1 fw-bold">{c.value}</h3>
-                    <p className="mb-0 text-muted">
-                      <Delta current={c.current} previous={c.previous} />
-                    </p>
-                  </div>
-                  <div className="avatar-lg flex-shrink-0">
-                    <span className={`avatar-title bg-${c.tone}-subtle text-${c.tone} rounded fs-28`}>
-                      <IconifyIcon icon={c.icon} />
-                    </span>
-                  </div>
+                <div className="text-muted">{c.title}</div>
+                <div className="wtc-kpi-value">{c.value}</div>
+                <div className="text-muted small">
+                  <Delta current={c.current} previous={c.previous} />
                 </div>
               </CardBody>
               <div className="apex-charts">

@@ -4,7 +4,7 @@ import DashboardContent from './components/DashboardContent'
 const DashboardPage = () => {
   return (
     <>
-      <PageTitle title="Dashboard" subTitle="" />
+      <PageTitle title="Tableau de bord" />
       <DashboardContent />
     </>
   )

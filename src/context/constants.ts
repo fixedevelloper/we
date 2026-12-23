@@ -14,7 +14,7 @@ export const buyLink = ''
 
 export const basePath = ''
 
-export const DEFAULT_PAGE_TITLE = 'WetransfertCash | Application transfert d argent'
+export const DEFAULT_PAGE_TITLE = 'WetransfertCash'
 
 // Replace the URL's value in env with your backend's URL or if you're using nextjs's API, add the server's origin URL
 export const API_BASE_PATH = ''

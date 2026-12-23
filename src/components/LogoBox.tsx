@@ -9,7 +9,7 @@ const LogoBox = () => {
     <Link href="/" className="logo">
       <span className="logo-light">
         <span className="logo-lg">
-          <Image width={132} height={22} src={logo} alt="logo" />
+          <Image src={logo} alt="WetransfertCash" priority />
         </span>
         <span className="logo-sm">
           <Image width={29} height={28} src={logoSm} alt="small logo" />
@@ -17,7 +17,7 @@ const LogoBox = () => {
       </span>
       <span className="logo-dark">
         <span className="logo-lg">
-          <Image width={132} height={22} src={logoDark} alt="dark logo" />
+          <Image src={logoDark} alt="WetransfertCash" priority />
         </span>
         <span className="logo-sm">
           <Image width={29} height={28} src={logoSm} alt="small logo" />

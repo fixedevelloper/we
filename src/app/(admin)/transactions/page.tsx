@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Transferts' }
 const TranstionsPage = () => {
   return (
     <>
-      <PageTitle title="Transferts" subTitle="Listes" />
+      <PageTitle title="Transferts" />
       <Row>
         <Col xs={12}>
           <TransactionsCard />

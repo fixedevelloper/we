@@ -68,7 +68,7 @@ const EmployeeCard: React.FC = () => {
         </div>
         <div className="position-relative">
           <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} className="form-control ps-4" placeholder="Rechercher..." />
-          <IconifyIcon icon="ti:search" className="ti position-absolute top-50 translate-middle-y start-0 ms-2" />
+          <IconifyIcon icon="ri:search-line" className="position-absolute top-50 translate-middle-y start-0 ms-2" />
         </div>
       </CardHeader>
       <Card.Body className="border-bottom">
@@ -112,7 +112,7 @@ const EmployeeCard: React.FC = () => {
                   <td>{u.displayName}{u.email.toLowerCase() === myEmail && <Badge bg="info" className="ms-2">Vous</Badge>}</td>
                   <td>{u.email}</td>
                   <td>
-                    <Form.Select size="sm" value={u.roles[0] ?? ''} disabled={busy || u.email.toLowerCase() === myEmail} onChange={(e) => run('Rôle modifié', () => api.patch(`${API_ENDPOINTS.USERS}/${u.id}`, { roles: [e.target.value] }))}>
+                    <Form.Select size="sm" style={{ minWidth: 165 }} aria-label={`Rôle de ${u.displayName}`} value={u.roles[0] ?? ''} disabled={busy || u.email.toLowerCase() === myEmail} onChange={(e) => run('Rôle modifié', () => api.patch(`${API_ENDPOINTS.USERS}/${u.id}`, { roles: [e.target.value] }))}>
                       {STAFF_ROLES.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
                     </Form.Select>
                   </td>
@@ -126,8 +126,8 @@ const EmployeeCard: React.FC = () => {
                       </Button>
                     )}
                     {u.mfaEnabled && (
-                      <Button size="sm" variant="outline-danger" disabled={busy} onClick={() => window.confirm(`Réinitialiser la double authentification de ${u.displayName} ? Elle devra la réactiver.`) && run('2FA réinitialisée', () => api.post(`${API_ENDPOINTS.USERS}/${u.id}/mfa-reset`))}>
-                        Réinitialiser la 2FA
+                      <Button title="Réinitialiser la double authentification" size="sm" variant="outline-danger" disabled={busy} onClick={() => window.confirm(`Réinitialiser la double authentification de ${u.displayName} ? Elle devra la réactiver.`) && run('2FA réinitialisée', () => api.post(`${API_ENDPOINTS.USERS}/${u.id}/mfa-reset`))}>
+                        Réinit. 2FA
                       </Button>
                     )}
                   </td>

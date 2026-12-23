@@ -1,7 +1,7 @@
 "use client"
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import { useLayoutContext } from '@/context/useLayoutContext'
-import { findAllParent, findMenuItem, getMenuItemFromURL } from '@/helpers/Manu'
+import { findAllParent, findMenuItem, getMenuItemForPath } from '@/helpers/Manu'
 import { MenuItemType, SubMenus } from '@/types/menu'
 import clsx from 'clsx'
 import Link from 'next/link'
@@ -160,7 +160,7 @@ const AppMenu = ({ menuItems }: AppMenuProps) => {
 
   const activeMenu = useCallback(() => {
     const trimmedURL = pathname?.replaceAll('', '')
-    const matchingMenuItem = getMenuItemFromURL(menuItems, trimmedURL)
+    const matchingMenuItem = getMenuItemForPath(menuItems, trimmedURL ?? '')
 
     if (matchingMenuItem) {
       const activeMt = findMenuItem(menuItems, matchingMenuItem.key)

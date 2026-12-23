@@ -6,6 +6,7 @@ import { Alert } from 'react-bootstrap'
 import RecentTransfers from './RecentTransfers'
 import Stat from './Stat'
 import Statistics from './Statistics'
+import Todo from './Todo'
 
 /** Une seule lecture des agrégats (`/admin/dashboard`), répartie entre les trois blocs de la page. */
 const DashboardContent = () => {
@@ -16,6 +17,7 @@ const DashboardContent = () => {
 
   return (
     <>
+      <Todo dashboard={data} />
       <Stat dashboard={data} />
       <Statistics dashboard={data} />
       <RecentTransfers dashboard={data} />

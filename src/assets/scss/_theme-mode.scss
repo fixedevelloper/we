@@ -7,7 +7,7 @@
 
 
 :root {
-    --#{$prefix}logo-lg-height: 22px;
+    --#{$prefix}logo-lg-height: 34px;
     --#{$prefix}logo-sm-height: 28px;
 
     --#{$prefix}sidenav-width: 240px;
@@ -40,9 +40,9 @@
         --#{$prefix}menu-bg: #{$white};
         --#{$prefix}menu-item-color: #{$gray-700};
         --#{$prefix}menu-item-hover-color: #{$primary};
-        --#{$prefix}menu-item-hover-bg: #{rgba($primary, 0.1)};
+        --#{$prefix}menu-item-hover-bg: #{rgba($primary, 0.05)};
         --#{$prefix}menu-item-active-color: #{$primary};
-        --#{$prefix}menu-item-active-bg: transparent;
+        --#{$prefix}menu-item-active-bg: #{rgba($primary, 0.09)};
         --#{$prefix}sidebar-user-bg: #f6fafd;
     }
 
@@ -65,7 +65,7 @@
         --#{$prefix}menu-item-hover-color: #e2eeff;
         --#{$prefix}menu-item-hover-bg: #252630;
         --#{$prefix}menu-item-active-color: #e2eeff;
-        --#{$prefix}menu-item-active-bg: transparent;
+        --#{$prefix}menu-item-active-bg: #2a2f40;
         --#{$prefix}sidebar-user-bg: #252630;
     }
 

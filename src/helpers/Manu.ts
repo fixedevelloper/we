@@ -42,6 +42,10 @@ export const getMenuItemFromURL = (items: MenuItemType | MenuItemType[], url: st
   }
 }
 
+/** Page de détail (« /transactions/42 ») : c'est la rubrique du menu qui reste active. */
+export const getMenuItemForPath = (items: MenuItemType[], path: string): MenuItemType | undefined =>
+  getMenuItemFromURL(items, path) ?? items.find((item) => item.url && path.startsWith(item.url + '/'))
+
 export const findMenuItem = (menuItems: MenuItemType[] | undefined, menuItemKey: MenuItemType['key'] | undefined): MenuItemType | null => {
   if (menuItems && menuItemKey) {
     for (const item of menuItems) {

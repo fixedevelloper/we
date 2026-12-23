@@ -10,7 +10,7 @@ $prefix:                      we-;
 
 // scss-docs-start gray-color-variables
 $white:    #fff;
-$gray-100: #f6f7fb;
+$gray-100: #f5f7fa;
 $gray-200: #eef2f7;
 $gray-300: #e7e9eb;
 $gray-400: #ced4da;
@@ -39,16 +39,16 @@ $grays: (
 // fusv-enable
 
 // scss-docs-start color-variables
-$blue:#348cd4;
+$blue:#184684; // bleu de la marque, comme l'application mobile
 $indigo:#5d6dc3;
-$purple:#9368f3;
+$purple:#64748b; // « secondary » : gris neutre
 $pink:#e061c9;
-$red:#f36270;
-$orange:#fd7e14;
-$yellow:#f9bc0b;
-$green:#3ec396;
+$red:#cf3341;
+$orange:#f15a21; // orange de la marque
+$yellow:#d98e04;
+$green:#178a5c;
 $teal:#02a8b5;
-$cyan:#4fbde9;
+$cyan:#2b7fc0;
 // scss-docs-end color-variables
 
 // scss-docs-start colors-map
@@ -432,10 +432,10 @@ $position-values: (
 // Settings for the `<body>` element.
 
 $body-text-align:           null;
-$body-color:                #4c4c5c;
-$body-bg:                   #f3f3f3;
+$body-color:                #334155;
+$body-bg:                   #f4f6fa;
 
-$body-secondary-color:      #9ba6b7; //#8e92ad
+$body-secondary-color:      #64748b;
 $body-secondary-bg:         $white;
 
 $body-tertiary-color:       rgba($body-color, .5);
@@ -540,9 +540,9 @@ $border-color-translucent:    $gray-400;
 // scss-docs-end border-variables
 
 // scss-docs-start border-radius-variables
-$border-radius:               .3rem;
-$border-radius-sm:            .25rem;
-$border-radius-lg:            .4rem;
+$border-radius:               .5rem;
+$border-radius-sm:            .4rem;
+$border-radius-lg:            .75rem;
 $border-radius-xl:             1rem;
 $border-radius-xxl:           2rem;
 $border-radius-pill:          50rem;
@@ -552,7 +552,7 @@ $border-radius-2xl:           $border-radius-xxl; // Deprecated in v5.3.0
 // fusv-enable
 
 // scss-docs-start box-shadow-variables
-$box-shadow:                  0 0 35px 0 rgba(154,161,171,.15);
+$box-shadow:                  0 1px 2px rgba(15,35,70,.05), 0 4px 16px rgba(15,35,70,.04);
 $box-shadow-sm:               0 .125rem .25rem rgba(var(--#{$prefix}body-color-rgb), .15);
 $box-shadow-lg:               0 0 45px 0 rgba(var(--#{$prefix}body-color-rgb), .2);
 $box-shadow-inset:            inset 0 1px 2px rgba(var(--#{$prefix}body-color-rgb), .075);
@@ -599,7 +599,7 @@ $aspect-ratios: (
 
 // scss-docs-start font-variables
 // stylelint-disable value-keyword-case
-$font-family-sans-serif:      "Nunito Sans", sans-serif;
+$font-family-sans-serif:      var(--wtc-font, "Nunito Sans"), sans-serif;
 $font-family-monospace:       SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 // stylelint-enable value-keyword-case
 $font-family-base:            var(--#{$prefix}font-sans-serif);
@@ -647,9 +647,9 @@ $font-sizes: (
 
 // scss-docs-start headings-variables 
 $headings-margin-bottom:      0.5rem;
-$headings-font-family:        "Roboto", sans-serif;
+$headings-font-family:        inherit;
 $headings-font-style:         null;
-$headings-font-weight:        500;
+$headings-font-weight:        700;
 $headings-line-height:        1.1;
 $headings-color:              null;
 // scss-docs-end headings-variables
@@ -991,10 +991,10 @@ $input-border-radius-sm:                $border-radius-sm;
 $input-border-radius-lg:                $border-radius-lg;
 
 $input-focus-bg:                        $input-bg;
-$input-focus-border-color:              var(--#{$prefix}border-color-translucent);
+$input-focus-border-color:              $primary;
 $input-focus-color:                     $input-color;
 $input-focus-width:                     $input-btn-focus-width;
-$input-focus-box-shadow:                none;
+$input-focus-box-shadow:                0 0 0 3px rgba($primary, .15);
 
 $input-placeholder-color:               var(--#{$prefix}secondary-color);
 $input-plaintext-color:                 var(--#{$prefix}body-color);
@@ -1423,9 +1423,9 @@ $card-spacer-x:                     $spacer;
 $header-title-spacer-y:               $spacer * .5;
 $header-title-color:                  null;
 $card-subtitle-color:               null;
-$card-border-width:                 0;
+$card-border-width:                 1px;
 $card-border-color:                 var(--#{$prefix}border-color);
-$card-border-radius:                var(--#{$prefix}border-radius);
+$card-border-radius:                var(--#{$prefix}border-radius-lg);
 $card-box-shadow:                   var(--#{$prefix}box-shadow);
 $card-inner-border-radius:          subtract($card-border-radius, $card-border-width);
 $card-cap-padding-y:                $card-spacer-y * .75;

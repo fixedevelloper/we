@@ -6,19 +6,20 @@ import { Nunito_Sans } from 'next/font/google'
 import 'flatpickr/dist/flatpickr.min.css'
 import '@/assets/scss/app.scss'
 
-const roboto = Nunito_Sans({
+const font = Nunito_Sans({
   display: 'swap',
   style: ['normal'],
   subsets: ['latin'],
-  weight: ['300', '400', '500', '700', '900'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--wtc-font',
 })
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | Wetransfercash - Application de transfert d argent',
+    template: '%s | WetransfertCash',
     default: DEFAULT_PAGE_TITLE,
   },
-  description: 'A fully featured admin theme which can be used to build CRM, CMS, etc.',
+  description: 'Back-office WetransfertCash',
 }
 
 export default function RootLayout({
@@ -27,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={roboto.className}>
+    <html lang="fr" className={font.variable}>
+      <body className={font.className}>
         <AppProvidersWrapper>{children}</AppProvidersWrapper>
       </body>
     </html>

@@ -37,7 +37,7 @@ const ConnexionCard: React.FC = () => {
           {data && <small className="text-muted">{data.totalElements} tentative{data.totalElements > 1 ? 's' : ''}</small>}
         </div>
         <button className="btn btn-outline-dark" onClick={() => setShowPdf(true)}>
-          <IconifyIcon icon="ri:print-line" className="me-1" />
+          <IconifyIcon icon="ri:printer-line" className="me-1" />
           Imprimer
         </button>
       </CardHeader>

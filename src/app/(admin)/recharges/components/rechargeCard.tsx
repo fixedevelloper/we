@@ -108,7 +108,7 @@ const RechargesCard: React.FC = () => {
         </Form.Select>
         <div className="position-relative">
           <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} className="form-control ps-4" placeholder="Rechercher..." />
-          <IconifyIcon icon="ti:search" className="ti position-absolute top-50 translate-middle-y start-0 ms-2" />
+          <IconifyIcon icon="ri:search-line" className="position-absolute top-50 translate-middle-y start-0 ms-2" />
         </div>
       </CardHeader>
 

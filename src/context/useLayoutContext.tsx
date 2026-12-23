@@ -42,7 +42,7 @@ const LayoutProvider = ({ children }: ChildrenType) => {
   const INIT_STATE: LayoutState = {
     theme: queryParams['layout_theme'] ? (queryParams['layout_theme'] as ThemeType) : 'light',
     layoutOrientation: queryParams['layout_type'] ? (queryParams['layout_type'] as LayoutOrientationType) : 'vertical',
-    topbarTheme: queryParams['topbar_theme'] ? (queryParams['topbar_theme'] as TopBarThemeType) : 'brand',
+    topbarTheme: queryParams['topbar_theme'] ? (queryParams['topbar_theme'] as TopBarThemeType) : 'light',
     menu: {
       theme: queryParams['menu_theme'] ? (queryParams['menu_theme'] as MenuType['theme']) : 'light',
       size: queryParams['menu_size'] ? (queryParams['menu_size'] as MenuType['size']) : 'default',
@@ -50,7 +50,7 @@ const LayoutProvider = ({ children }: ChildrenType) => {
     layoutMode: queryParams['layout_mode'] ? (queryParams['layout_mode'] as LayoutModeType) : 'fluid',
   }
 
-  const [settings, setSettings] = useLocalStorage<LayoutState>('__ABSTACK_NEXT_CONFIG__', INIT_STATE, override)
+  const [settings, setSettings] = useLocalStorage<LayoutState>('__WTC_LAYOUT__', INIT_STATE, override)
   const [offcanvasStates, setOffcanvasStates] = useState<LayoutOffcanvasStatesType>({
     showThemeCustomizer: false,
     showHorizontalMenu: false,

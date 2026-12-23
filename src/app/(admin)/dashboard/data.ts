@@ -1,6 +1,10 @@
 import { ApexOptions } from 'apexcharts'
 import type { DashboardMonth } from '@/lib/api/types'
 
+/** Bleu et orange de la marque : le bleu désigne toujours les transferts, l'orange les recharges. */
+export const BRAND = '#3b74bd'
+export const ACCENT = '#f15a21'
+
 /** « 2026-10 » → « oct. 26 ». */
 export const monthLabel = (month: string): string => {
   const [y, m] = month.split('-').map(Number)
@@ -38,11 +42,11 @@ export const activityChart = (months: DashboardMonth[], currency: string): ApexO
     { name: 'Recharges', data: seriesOf(months, 'topUpVolume') },
   ],
   chart: { height: 300, type: 'line', zoom: { enabled: false }, toolbar: { show: false } },
-  stroke: { width: [4, 4], curve: 'smooth', dashArray: [0, 8] },
+  stroke: { width: [3, 3], curve: 'straight' },
   dataLabels: { enabled: false },
-  markers: { size: 4 },
-  colors: ['#02c0ce', '#777edd'],
-  legend: { position: 'top' },
+  markers: { size: 3 },
+  colors: [BRAND, ACCENT],
+  legend: { position: 'top', horizontalAlign: 'left' },
   xaxis: { categories: months.map((m) => monthLabel(m.month)) },
   yaxis: { labels: { formatter: (v: number) => compact(v) } },
   tooltip: { shared: true, intersect: false, y: { formatter: (v: number) => `${v.toLocaleString('fr-FR')} ${currency}` } },
@@ -53,10 +57,10 @@ export const feesChart = (months: DashboardMonth[], currency: string): ApexOptio
   series: [{ name: 'Frais perçus', type: 'bar', data: seriesOf(months, 'fees') }],
   chart: { height: 310, type: 'line', toolbar: { show: false } },
   stroke: { width: 0, curve: 'straight' },
-  plotOptions: { bar: { columnWidth: '60%', borderRadius: 5, borderRadiusApplication: 'end' } },
+  plotOptions: { bar: { columnWidth: '60%', borderRadius: 4, borderRadiusApplication: 'end' } },
   dataLabels: { enabled: false },
   xaxis: { categories: months.map((m) => monthLabel(m.month)) },
   yaxis: { labels: { formatter: (v: number) => compact(v) } },
   tooltip: { y: { formatter: (v: number) => `${v.toLocaleString('fr-FR')} ${currency}` } },
-  colors: ['#0acf97'],
+  colors: [BRAND],
 })

@@ -50,10 +50,10 @@ const TransactionsCard: React.FC = () => {
           <div className="d-flex flex-wrap flex-lg-nowrap gap-2">
             <div className="position-relative">
               <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} className="form-control ps-4" placeholder="Référence, nom..." />
-              <IconifyIcon icon="ti:search" className="ti position-absolute top-50 translate-middle-y start-0 ms-2" />
+              <IconifyIcon icon="ri:search-line" className="position-absolute top-50 translate-middle-y start-0 ms-2" />
             </div>
             <button className="btn btn-outline-dark" onClick={() => setShowPdf(true)}>
-              <IconifyIcon icon="ri:print-line" className="me-1" />
+              <IconifyIcon icon="ri:printer-line" className="me-1" />
               Imprimer
             </button>
             <Button onClick={() => openModalWithClass('')} className="btn btn-soft-primary">
@@ -129,7 +129,7 @@ const TransactionsCard: React.FC = () => {
         <CardFooter className="d-flex justify-content-between align-items-center">
           <Dropdown>
             <DropdownToggle as={'button'} className="btn btn-light dropdown-toggle" type="button">
-              X{size}
+              {size} par page
             </DropdownToggle>
             <DropdownMenu>
               {[10, 20, 50, 100].map((n) => (

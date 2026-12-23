@@ -1,222 +1,38 @@
 import { MenuItemType } from '@/types/menu'
 import {
-  Airplay, Box, Calendar, ChartNoAxesColumn,
-  CircleAlert, Disc, File, FileText, LayoutGrid, Wallet2, LucideGlobe2,
-  Mail, Map, Paintbrush, Share, Sparkles, Table, Users,
-  LucideAlertOctagon, BringToFront,
-  LucideCone, PlusCircleIcon, ArrowLeftRight, Settings, RefreshCw
+  ArrowLeftRight, Banknote, CreditCard, Globe2, HandCoins, KeyRound, LayoutDashboard, LogIn, Map, Receipt, RefreshCw,
+  Scale, ScrollText, Send, Settings, ShieldCheck, Store, UserCheck, UserRound, Users, Wallet2,
 } from 'lucide-react'
 
-
 export const MENU_ITEMS: MenuItemType[] = [
-  {
-    key: 'navigation',
-    label: 'Navigation',
-    isTitle: true,
-    roles: []
-  },
-  {
-    key: 'dashboard',
-    label: 'Dashboard',
-    icon: Airplay,
-    badge: {
-      text: '3',
-      variant: 'danger',
-    },
-    url: '/dashboard',
-    roles: []
-  },
-  {
-    key: 'transactions',
-    label: 'Transactions',
-    isTitle: true,
-    roles: []
-  },
-  {
-    key: 'transferts',
-    label: 'Transferts',
-    icon: Table,
-    url: '/transactions',
-    roles: []
-  },
-  {
-    key: 'recharges',
-    label: 'Recharges',
-    icon: Wallet2,
-    url: '/recharges',
-    roles: []
-  },
-  {
-    key: 'cash-desk',
-    label: 'Guichet',
-    icon: Wallet2,
-    url: '/guichet',
-    roles: ['cashier']
-  },
-  {
-    key: 'payment-channels',
-    label: 'Moyens de paiement',
-    icon: Wallet2,
-    url: '/moyens-paiement',
-    roles: []
-  },
-  {
-    key: 'agencies',
-    label: 'Agences',
-    icon: LucideGlobe2,
-    url: '/agences',
-    roles: []
-  },
-  {
-    key: 'adjustments',
-    label: 'Ajustements de solde',
-    icon: Wallet2,
-    url: '/adjustments',
-    roles: []
-  },
-  {
-    key: 'withdrawals',
-    label: 'Retraits',
-    icon: Wallet2,
-    url: '/withdrawals',
-    roles: []
-  },
-  {
-    key: 'senders',
-    label: 'Expéditeurs',
-    icon: Users,
-    url: '/senders',
-    roles: []
-  },
-  {
-    key: 'beneficiaries',
-    label: 'Bénéficiaires',
-    icon: Users,
-    url: '/beneficiaries',
-    roles: []
-  },
-  {
-    key: 'users',
-    label: 'Utilisateurs',
-    isTitle: true,
-    roles: []
-  },
-  {
-    key: 'customers',
-    label: 'Clients',
-    icon: Users,
-    url: '/customers',
-    roles: []
-  },
-  {
-    key: 'employee',
-    label: 'Personnel',
-    icon: Users,
-    url: '/employes',
-    roles: []
-  },
-  {
-    key: 'webtoken',
-    label: 'Jetons web',
-    isTitle: true,
-    roles: []
-  },
-  {
-    key: 'webtoken',
-    label: 'Jetons',
-    icon: BringToFront,
-    url: '/manage-token',
-    roles: []
-  },
-  {
-    key: 'webtokenadd',
-    label: 'Ajouter un token',
-    icon: PlusCircleIcon,
-    url: '/manage-token/add',
-    roles: []
-  },
-  {
-    key: 'settings',
-    label: 'Configuration',
-    isTitle: true,
-    roles: []
-  },
-  {
-    key: 'countries',
-    label: 'Pays',
-    icon: LucideGlobe2,
-    url: '/countries',
-    roles: []
-  },
-  {
-    key: 'grille',
-    label: 'Grille tarifaire',
-    icon: File,
-    url: '/grilletarifaires',
-    roles: []
-  },
-  {
-    key: 'exchange-rates',
-    label: 'Taux de change',
-    icon: ArrowLeftRight,
-    url: '/exchange-rates',
-    roles: []
-  },
-  {
-    key: 'wace-sync',
-    label: 'Synchronisation Wace',
-    icon: RefreshCw,
-    url: '/synchronisation',
-    roles: []
-  },
-  {
-    key: 'platform-settings',
-    label: 'Paramètres',
-    icon: Settings,
-    url: '/settings',
-    roles: []
-  },
-  {
-    key: 'zones',
-    label: 'Zones',
-    icon: LucideGlobe2,
-    url: '/zones',
-    roles: []
-  },
-    {
-    key: 'audits',
-    label: 'Audits',
-    icon: LucideAlertOctagon,
-    url: '/audits',
-    roles: []
-  },
-     {
-    key: 'connexions',
-    label: 'Connexions',
-    icon: LucideCone,
-    url: '/connexions',
-    roles: []
-  },
+  { key: 'dashboard', label: "Tableau de bord", icon: LayoutDashboard, url: '/dashboard', roles: [] },
+  { key: 'cash-desk', label: "Guichet", icon: Banknote, url: '/guichet', roles: ['cashier'] },
+  { key: 'operations', label: 'Opérations', isTitle: true, roles: [] },
+  { key: 'transferts', label: "Transferts", icon: Send, url: '/transactions', roles: [] },
+  { key: 'recharges', label: "Recharges", icon: Wallet2, url: '/recharges', roles: [] },
+  { key: 'withdrawals', label: "Retraits", icon: HandCoins, url: '/withdrawals', roles: [] },
+  { key: 'adjustments', label: "Ajustements de solde", icon: Scale, url: '/adjustments', roles: [] },
+  { key: 'people', label: 'Personnes', isTitle: true, roles: [] },
+  { key: 'customers', label: "Clients", icon: Users, url: '/customers', roles: [] },
+  { key: 'senders', label: "Expéditeurs", icon: UserRound, url: '/senders', roles: [] },
+  { key: 'beneficiaries', label: "Bénéficiaires", icon: UserCheck, url: '/beneficiaries', roles: [] },
+  { key: 'employee', label: "Personnel", icon: ShieldCheck, url: '/employes', roles: [] },
+  { key: 'collection', label: 'Encaissement', isTitle: true, roles: [] },
+  { key: 'payment-channels', label: "Moyens de paiement", icon: CreditCard, url: '/moyens-paiement', roles: [] },
+  { key: 'agencies', label: "Agences", icon: Store, url: '/agences', roles: [] },
+  { key: 'pricing', label: 'Pays et tarifs', isTitle: true, roles: [] },
+  { key: 'countries', label: "Pays", icon: Globe2, url: '/countries', roles: [] },
+  { key: 'zones', label: "Zones", icon: Map, url: '/zones', roles: [] },
+  { key: 'grille', label: "Grille tarifaire", icon: Receipt, url: '/grilletarifaires', roles: [] },
+  { key: 'exchange-rates', label: "Taux de change", icon: ArrowLeftRight, url: '/exchange-rates', roles: [] },
+  { key: 'system', label: 'Système', isTitle: true, roles: [] },
+  { key: 'platform-settings', label: "Paramètres", icon: Settings, url: '/settings', roles: [] },
+  { key: 'wace-sync', label: "Synchronisation Wace", icon: RefreshCw, url: '/synchronisation', roles: [] },
+  { key: 'webtoken', label: "Jetons web", icon: KeyRound, url: '/manage-token', roles: [] },
+  { key: 'audits', label: "Audits", icon: ScrollText, url: '/audits', roles: [] },
+  { key: 'connexions', label: "Connexions", icon: LogIn, url: '/connexions', roles: [] },
 ]
-const CUSTOMER_MENU:MenuItemType[]=[
-  {
-    key: 'navigation',
-    label: 'Navigation',
-    isTitle: true,
-    roles: []
-  },
-  {
-    key: 'dashboard',
-    label: 'Dashboard',
-    icon: Airplay,
-    badge: {
-      text: '3',
-      variant: 'danger',
-    },
-    url: '/dashboard',
-    roles:["ROLE_CUSTOMER", "ROLE_USER"]
-  },
-]
+
 export const HORIZONTAL_MENU_ITEM: MenuItemType[] = [
   {
     key: 'dashboard',

@@ -11,7 +11,7 @@ const Page = () => {
     if (!id) return null;
     return (
         <>
-            <PageTitle title="Bénéficiaires du client" subTitle="Liste" />
+            <PageTitle title="Bénéficiaires du client" />
             <PartyListCard role="BENEFICIARY" customerId={id} />
         </>
     );

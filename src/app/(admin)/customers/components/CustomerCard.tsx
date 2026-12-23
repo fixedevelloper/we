@@ -89,7 +89,7 @@ const CustomerCard: React.FC = () => {
             className="form-control ps-4"
             placeholder="Rechercher un client..."
           />
-          <IconifyIcon icon="ti:search" className="ti position-absolute top-50 translate-middle-y start-0 ms-2" />
+          <IconifyIcon icon="ri:search-line" className="position-absolute top-50 translate-middle-y start-0 ms-2" />
         </div>
       </CardHeader>
 
@@ -134,7 +134,7 @@ const CustomerCard: React.FC = () => {
                   </td>
                   <td className="text-center pe-3">
                     <Dropdown>
-                      <DropdownToggle className="btn btn-light btn-sm">⋮</DropdownToggle>
+                      <DropdownToggle variant="light" size="sm">Actions</DropdownToggle>
                       <DropdownMenu>
                         <DropdownItem as={Link} href={`/customers/${c.id}`}>
                           Détails et identité

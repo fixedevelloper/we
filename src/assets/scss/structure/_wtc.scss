@@ -1,0 +1,389 @@
+//
+// Finitions WetransfertCash : même bleu, mêmes cartes et mêmes étiquettes que l'application mobile.
+//
+
+// ---- Thème sombre : le bleu de la marque y serait illisible
+html[data-bs-theme="dark"] {
+    --#{$prefix}primary: #7ba9ea;
+    --#{$prefix}primary-rgb: 123, 169, 234;
+    --#{$prefix}link-color: #8db6ef;
+    --#{$prefix}link-color-rgb: 141, 182, 239;
+    --#{$prefix}secondary: #9aa8bc;
+    --#{$prefix}secondary-rgb: 154, 168, 188;
+
+    .btn-primary {
+        --#{$prefix}btn-bg: #2f66b0;
+        --#{$prefix}btn-border-color: #2f66b0;
+        --#{$prefix}btn-hover-bg: #3a74c3;
+        --#{$prefix}btn-hover-border-color: #3a74c3;
+    }
+
+    .btn-soft-primary,
+    .btn-outline-secondary {
+        --#{$prefix}btn-hover-bg: #2f66b0;
+        --#{$prefix}btn-hover-border-color: #2f66b0;
+    }
+
+    .btn-outline-secondary {
+        --#{$prefix}btn-color: #c5cfdd;
+        --#{$prefix}btn-border-color: #4a5268;
+    }
+}
+
+:root {
+    --#{$prefix}topbar-height: 64px;
+    --#{$prefix}menu-item-font-size: .9rem;
+    --#{$prefix}menu-item-padding-x: 12px;
+    --#{$prefix}menu-item-padding-y: 10px;
+}
+
+// ---- Barre du haut et menu
+.app-topbar,
+.sidenav-menu {
+    box-shadow: none;
+}
+
+.app-topbar {
+    border-bottom: 1px solid var(--#{$prefix}border-color);
+
+    .topbar-link {
+        border-radius: var(--#{$prefix}border-radius);
+    }
+}
+
+.sidenav-menu {
+    border-right: 1px solid var(--#{$prefix}border-color);
+}
+
+.nav-user {
+    border-width: 0;
+}
+
+.logo-lg img {
+    width: auto;
+}
+
+.side-nav {
+    padding-bottom: 24px;
+    gap: 2px;
+
+    .side-nav-title {
+        letter-spacing: .02em;
+        text-transform: none;
+        font-size: .78rem;
+        font-weight: 600;
+        padding: 16px 22px 4px;
+        opacity: .8;
+    }
+
+    > .side-nav-item > .side-nav-link {
+        &:hover {
+            background: var(--#{$prefix}menu-item-hover-bg);
+        }
+
+        &.active {
+            font-weight: 700;
+            background: var(--#{$prefix}menu-item-active-bg);
+        }
+    }
+}
+
+.wtc-initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--#{$prefix}primary);
+    background: rgba(var(--#{$prefix}primary-rgb), .12);
+}
+
+// ---- Titre de page
+.page-title-head {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin: 4px 0 20px;
+}
+
+.wtc-crumbs {
+    display: flex;
+    gap: 8px;
+    font-size: .82rem;
+    color: var(--#{$prefix}secondary-color);
+
+    a {
+        color: inherit;
+
+        &:hover {
+            color: var(--#{$prefix}primary);
+        }
+    }
+}
+
+.wtc-title {
+    margin: 4px 0 0;
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.footer {
+    border-top: 0;
+    padding: 12px;
+}
+
+// ---- Cartes
+.card {
+    border-color: rgba(var(--#{$prefix}primary-rgb), .1);
+
+    .card-header {
+        padding: 16px 20px;
+    }
+
+    .card-footer {
+        background: transparent;
+        border-top-color: var(--#{$prefix}border-color);
+    }
+}
+
+html[data-bs-theme="dark"] .card {
+    border-color: var(--#{$prefix}border-color);
+}
+
+// ---- Tableaux
+.table {
+    > thead > tr > th {
+        font-size: .8rem;
+        font-weight: 600;
+        color: var(--#{$prefix}secondary-color);
+        background: rgba(var(--#{$prefix}primary-rgb), .035);
+        white-space: nowrap;
+    }
+
+    > :not(caption) > * > * {
+        padding: .8rem .75rem;
+    }
+
+    > tbody > tr:last-child > * {
+        border-bottom-width: 0;
+    }
+
+    > tbody > tr:hover > * {
+        background-color: rgba(var(--#{$prefix}primary-rgb), .025);
+    }
+}
+
+.card .table-responsive > .table > :not(caption) > tr {
+    > :first-child {
+        padding-left: 20px !important;
+    }
+
+    > :last-child {
+        padding-right: 20px !important;
+    }
+}
+
+// ---- Étiquettes d'état : fond clair et texte foncé, lisibles sans attirer tout le regard
+.badge {
+    font-size: .76rem;
+    font-weight: 600;
+    padding: .38em .7em;
+    border-radius: 50rem;
+}
+
+@each $state in (primary, secondary, success, info, warning, danger) {
+    .badge.bg-#{$state} {
+        color: var(--#{$prefix}#{$state}-text-emphasis) !important;
+        background-color: var(--#{$prefix}#{$state}-bg-subtle) !important;
+    }
+}
+
+.badge.bg-warning {
+    color: #8a5800 !important;
+}
+
+.badge.bg-dark {
+    color: var(--#{$prefix}body-color) !important;
+    background-color: rgba(100, 116, 139, .18) !important;
+}
+
+html[data-bs-theme="dark"] .badge.bg-warning {
+    color: #f3c063 !important;
+}
+
+.btn {
+    font-weight: 600;
+}
+
+// Le clavier doit toujours montrer où il se trouve.
+:is(a, button, .btn, [role="button"]):focus-visible {
+    outline: 2px solid var(--#{$prefix}primary);
+    outline-offset: 2px;
+}
+
+// ---- Pages sans menu : connexion, mot de passe, erreurs, lien de paiement
+.auth-bg {
+    background: var(--#{$prefix}body-bg);
+}
+
+.wtc-auth {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    min-height: 100vh;
+    background: var(--#{$prefix}secondary-bg);
+}
+
+.wtc-auth-brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 48px;
+    color: #fff;
+    background: $primary;
+    border-right: 6px solid $orange;
+
+    img {
+        width: auto;
+        height: 48px;
+        align-self: flex-start;
+    }
+
+    h2 {
+        max-width: 16em;
+        font-size: 2rem;
+        line-height: 1.25;
+        color: #fff;
+    }
+
+    p {
+        max-width: 34em;
+        margin: 0;
+        color: rgba(255, 255, 255, .8);
+    }
+}
+
+.wtc-auth-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+
+    > div {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .wtc-auth-logo {
+        display: none;
+    }
+}
+
+@include media-breakpoint-down(lg) {
+    .wtc-auth {
+        display: block;
+    }
+
+    .wtc-auth-brand {
+        display: none;
+    }
+
+    .wtc-auth-form {
+        min-height: 100vh;
+
+        .wtc-auth-logo {
+            display: block;
+            width: auto;
+            height: 44px;
+            margin-bottom: 32px;
+        }
+    }
+}
+
+// ---- Tableau de bord
+.wtc-kpi {
+    height: calc(100% - #{$spacer});
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .wtc-kpi-value {
+        margin: 6px 0 4px;
+        font-size: 1.6rem;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--#{$prefix}heading-color, inherit);
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.wtc-todo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: $spacer;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 50rem;
+        font-weight: 600;
+        color: #8a4a00;
+        background: #fdeed8;
+
+        &:hover {
+            background: #fbe1bb;
+        }
+    }
+}
+
+html[data-bs-theme="dark"] .wtc-todo a {
+    color: #f3c063;
+    background: rgba(217, 142, 4, .18);
+}
+
+.wtc-figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    padding: 0 20px 12px;
+
+    dt {
+        font-weight: 400;
+        font-size: .82rem;
+        color: var(--#{$prefix}secondary-color);
+    }
+
+    dd {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 700;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.wtc-amount {
+    margin-bottom: 4px;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--#{$prefix}primary);
+    font-variant-numeric: tabular-nums;
+}
+
+// Pied de carte sans pagination : inutile d'en garder la place.
+.card-footer:empty {
+    display: none;
+}
+
+html:not([data-bs-theme="dark"]) .alert-warning {
+    --#{$prefix}alert-color: #7a4d00;
+}

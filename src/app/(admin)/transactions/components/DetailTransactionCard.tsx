@@ -73,13 +73,13 @@ const DetailTransactionCard: React.FC<{ transactionId: string }> = ({ transactio
 
   return (
     <div className="transaction-detail">
-      <Card className="mb-3 border-0 shadow-sm text-center py-3">
-        <h5 className="fw-bold mb-1 text-primary">{formatMoney(t.totalDebit)}</h5>
-        <p className="small text-muted mb-1">
+      <Card className="mb-3 text-center py-4 px-3">
+        <div className="wtc-amount">{formatMoney(t.totalDebit)}</div>
+        <p className="text-muted mb-2">
           {t.reference} · {formatDateTime(t.createdAt)}
         </p>
         <div>
-          <Badge bg={status?.variant ?? 'secondary'} className="text-uppercase small mb-2">
+          <Badge bg={status?.variant ?? 'secondary'} className="mb-3">
             {status?.label ?? t.status}
           </Badge>
         </div>
