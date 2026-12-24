@@ -1,12 +1,13 @@
 'use client'
 import React, { useEffect, useState } from 'react'
-import { Button, Card, Col, Form, Row, Table } from 'react-bootstrap'
+import { Button, Card, Col, Form, Row } from 'react-bootstrap'
 import API_ENDPOINTS from '@/app/(other)/api/Constant'
 import { useFetchData } from '@/hooks/useFetchData'
 import { useApi } from '@/hooks/useApi'
 import { useNotificationContext } from '@/context/useNotificationContext'
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import Spinner from '@/components/Spinner'
+import AccountsCard from './AccountsCard'
 import { ApiError } from '@/lib/api/http'
 import { ID_TYPE_LABELS } from '@/lib/api/format'
 import type { Country, Destination, Party } from '@/lib/api/types'
@@ -78,7 +79,8 @@ const PartyEditCard: React.FC<{ partyId: string }> = ({ partyId }) => {
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    if (data) setForm(fromParty(data))
+    // Recharger les comptes ne doit pas effacer une saisie en cours dans la fiche.
+    if (data) setForm((current) => current ?? fromParty(data))
   }, [data])
 
   if ((loading && !data) || !form) {
@@ -96,7 +98,8 @@ const PartyEditCard: React.FC<{ partyId: string }> = ({ partyId }) => {
     e.preventDefault()
     setBusy(true)
     try {
-      await api.put(`${API_ENDPOINTS.PARTIES}/${partyId}`, toInput(form))
+      const saved = await api.put<AdminParty>(`${API_ENDPOINTS.PARTIES}/${partyId}`, toInput(form))
+      setForm(fromParty(saved))
       showNotification({ message: 'Fiche enregistrée', variant: 'success' })
       await refetch()
     } catch (err) {
@@ -115,6 +118,7 @@ const PartyEditCard: React.FC<{ partyId: string }> = ({ partyId }) => {
   )
 
   return (
+    <>
     <Form onSubmit={save}>
       {data?.customer?.displayName && (
         <p className="text-muted">
@@ -212,31 +216,18 @@ const PartyEditCard: React.FC<{ partyId: string }> = ({ partyId }) => {
         </Card.Body>
       </Card>
 
-      {(data?.destinations ?? []).length > 0 && (
-        <Card className="border-0 shadow-sm mb-4">
-          <Card.Header className="bg-light fw-bold small py-2">Destinations de paiement</Card.Header>
-          <Table className="mb-0 small">
-            <tbody>
-              {data!.destinations!.map((d) => (
-                <tr key={d.id}>
-                  <td>{d.kind === 'BANK_ACCOUNT' ? 'Compte bancaire' : 'Mobile money'}</td>
-                  <td>{d.bank?.name ?? d.mobileOperator?.name ?? '-'}</td>
-                  <td>{d.accountNumberMasked}</td>
-                  <td>{countries.data?.find((c) => c.code === d.countryCode)?.name ?? d.countryCode}</td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </Card>
-      )}
-
-      <div className="text-center mt-4">
+      <div className="text-center my-4">
         <Button type="submit" variant="primary" disabled={busy}>
           <IconifyIcon icon="ri:edit-2-line" className="me-1" />
           Enregistrer
         </Button>
       </div>
     </Form>
+    {/* Hors du formulaire de la fiche : chaque compte s'enregistre à part. */}
+    {data?.role === 'BENEFICIARY' && (
+      <AccountsCard partyId={partyId} accounts={data.destinations ?? []} countries={countries.data ?? []} onChanged={refetch} />
+    )}
+    </>
   )
 }
 

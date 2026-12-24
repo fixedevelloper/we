@@ -136,7 +136,12 @@ export const STAFF_STATUS_LABELS: Record<string, { label: string; variant: strin
 export const AUDIT_ACTION_LABELS: Record<string, string> = {
   PARTY_CREATED: 'Expéditeur/bénéficiaire créé',
   PARTY_UPDATED: 'Expéditeur/bénéficiaire modifié',
+  PARTY_UPDATED_BY_ADMIN: "Expéditeur/bénéficiaire modifié par l'équipe",
   DESTINATION_CREATED: 'Destination créée',
+  DESTINATION_UPDATED: "Compte de réception modifié",
+  DESTINATION_ARCHIVED: "Compte de réception supprimé",
+  DESTINATION_UPDATED_BY_ADMIN: "Compte de réception modifié par l'équipe",
+  DESTINATION_ARCHIVED_BY_ADMIN: "Compte de réception supprimé par l'équipe",
   TRANSFER_CREATED: 'Transfert créé',
   MFA_ENABLED: 'Double authentification activée',
   USER_REGISTERED: 'Inscription',
