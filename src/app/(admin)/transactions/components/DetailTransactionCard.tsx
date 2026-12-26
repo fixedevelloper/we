@@ -14,10 +14,10 @@ import {
   formatMoney,
   ID_TYPE_LABELS,
   partyName,
-  TRANSFER_KIND_LABELS,
+  PROVIDER_LABELS, TRANSFER_KIND_LABELS,
   TRANSFER_STATUS_LABELS,
 } from '@/lib/api/format'
-import type { Country } from '@/lib/api/types'
+import type { Country, PayoutProviderCode } from '@/lib/api/types'
 
 type ReferenceValue = { code: string; label: string }
 
@@ -159,7 +159,7 @@ const DetailTransactionCard: React.FC<{ transactionId: string }> = ({ transactio
               <ListGroup.Item><strong>Frais :</strong> {formatMoney(t.fee)}</ListGroup.Item>
               <ListGroup.Item><strong>Total débité :</strong> {formatMoney(t.totalDebit)}</ListGroup.Item>
               <ListGroup.Item><strong>Reçu par le bénéficiaire :</strong> {formatMoney(t.destinationAmount)} {t.fxRate ? `(taux ${t.fxRate})` : ''}</ListGroup.Item>
-              <ListGroup.Item><strong>Référence Wace :</strong> {t.providerReference || '-'}</ListGroup.Item>
+              <ListGroup.Item><strong>Référence {PROVIDER_LABELS[(t.provider ?? 'WACE') as PayoutProviderCode]} :</strong> {t.providerReference || '-'}</ListGroup.Item>
               {t.completedAt && <ListGroup.Item><strong>Terminé le :</strong> {formatDateTime(t.completedAt)}</ListGroup.Item>}
               <ListGroup.Item><strong>Commentaire :</strong> {t.comment || '-'}</ListGroup.Item>
             </ListGroup>

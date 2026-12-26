@@ -41,6 +41,8 @@ const API_ENDPOINTS = {
     SETTINGS: `${API_BASE}/admin/settings`,
     REFERENCE_SYNC: `${API_BASE}/admin/reference/sync`,
     SYNC_OVERVIEW: `${API_BASE}/admin/reference/sync-overview`,
+    PAYOUT_PROVIDERS: `${API_BASE}/admin/payout-providers`,
+    PAYOUT_ROUTES: `${API_BASE}/admin/payout-routes`,
     SYNC_JOBS: `${API_BASE}/admin/reference/sync-jobs`,
 };
 

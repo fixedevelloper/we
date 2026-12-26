@@ -92,6 +92,8 @@ export type Destination = {
 
 export type TransferStatus = 'CREATED' | 'PAYOUT_PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED' | 'REFUNDED' | 'CANCELLED'
 
+export type PayoutProviderCode = 'WACE' | 'DIGIT'
+
 export type TransferSummary = {
   id: string
   reference: string
@@ -106,6 +108,7 @@ export type TransferSummary = {
   createdAt: string
   completedAt?: string
   customer?: { id?: string; displayName?: string }
+  provider?: PayoutProviderCode
   providerReference?: string
   failureReason?: string
 }

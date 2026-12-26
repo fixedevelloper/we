@@ -1,6 +1,6 @@
 import { MenuItemType } from '@/types/menu'
 import {
-  ArrowLeftRight, Banknote, CreditCard, Globe2, HandCoins, KeyRound, LayoutDashboard, LogIn, Map, Receipt, RefreshCw,
+  ArrowLeftRight, Banknote, CreditCard, Globe2, HandCoins, KeyRound, LayoutDashboard, LogIn, Map, Receipt, RefreshCw, Route,
   Scale, ScrollText, Send, Settings, ShieldCheck, Store, UserCheck, UserRound, Users, Wallet2,
 } from 'lucide-react'
 
@@ -27,6 +27,7 @@ export const MENU_ITEMS: MenuItemType[] = [
   { key: 'exchange-rates', label: "Taux de change", icon: ArrowLeftRight, url: '/exchange-rates', roles: [] },
   { key: 'system', label: 'Système', isTitle: true, roles: [] },
   { key: 'platform-settings', label: "Paramètres", icon: Settings, url: '/settings', roles: [] },
+  { key: 'payout-routing', label: "Fournisseurs", icon: Route, url: '/fournisseurs', roles: [] },
   { key: 'wace-sync', label: "Synchronisation Wace", icon: RefreshCw, url: '/synchronisation', roles: [] },
   { key: 'webtoken', label: "Jetons web", icon: KeyRound, url: '/manage-token', roles: [] },
   { key: 'audits', label: "Audits", icon: ScrollText, url: '/audits', roles: [] },

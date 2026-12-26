@@ -1,4 +1,4 @@
-import type { Money } from './types'
+import type { Money, PayoutProviderCode } from './types'
 
 /** « 10 500 XAF », avec la précision de la devise (le serveur envoie des chaînes décimales, jamais des flottants). */
 export const formatMoney = (m?: Money | null): string => {
@@ -160,6 +160,7 @@ export const AUDIT_ACTION_LABELS: Record<string, string> = {
   REFERENCE_SYNCED: 'Import des référentiels Wace',
   REFERENCE_CSV_IMPORTED: 'Import CSV des référentiels',
   COUNTRY_UPDATED: 'Pays modifié',
+  PAYOUT_ROUTE_CHANGED: 'Fournisseur changé',
   FEE_SCHEDULE_CREATED: 'Tranche de frais ajoutée',
   FEE_SCHEDULE_UPDATED: 'Tranche de frais modifiée',
   FEE_SCHEDULE_DELETED: 'Tranche de frais supprimée',
@@ -242,3 +243,6 @@ export const WEB_TOKEN_STATUS_LABELS: Record<string, { label: string; variant: s
   USED: { label: 'Utilisé', variant: 'success' },
   EXPIRED: { label: 'Expiré', variant: 'secondary' },
 }
+
+/** Fournisseurs qui exécutent les envois. */
+export const PROVIDER_LABELS: Record<PayoutProviderCode, string> = { WACE: 'Wace', DIGIT: 'Digit' }

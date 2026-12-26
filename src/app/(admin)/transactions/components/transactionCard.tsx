@@ -9,8 +9,8 @@ import React, { useEffect, useState } from 'react'
 import useModal from '../../../../hooks/useModal'
 import Paginator from '@/components/Paginator'
 import { periodLabel, printReport } from '@/lib/print'
-import { formatDateTime, formatMoney, TRANSFER_KIND_LABELS, TRANSFER_STATUS_LABELS } from '@/lib/api/format'
-import type { Page, TransferSummary } from '@/lib/api/types'
+import { formatDateTime, formatMoney, PROVIDER_LABELS, TRANSFER_KIND_LABELS, TRANSFER_STATUS_LABELS } from '@/lib/api/format'
+import type { Page, PayoutProviderCode, TransferSummary } from '@/lib/api/types'
 
 const TransactionsCard: React.FC = () => {
   const [page, setPage] = useState(0)
@@ -20,6 +20,7 @@ const TransactionsCard: React.FC = () => {
   const [from, setFrom] = useState('')
   const [to, setTo] = useState('')
   const [status, setStatus] = useState('')
+  const [provider, setProvider] = useState('')
   const { isOpen, className, toggleModal, openModalWithClass } = useModal()
 
   useEffect(() => {
@@ -28,8 +29,8 @@ const TransactionsCard: React.FC = () => {
     return () => handler.cancel()
   }, [search])
 
-  const { data, loading, error } = useFetchData<Page<TransferSummary>>(API_ENDPOINTS.TRANSFERS, { page, size, search: debouncedSearch, from, to, status, sort: 'createdAt,desc' })
-  useEffect(() => setPage(0), [debouncedSearch, from, to, status, size])
+  const { data, loading, error } = useFetchData<Page<TransferSummary>>(API_ENDPOINTS.TRANSFERS, { page, size, search: debouncedSearch, from, to, status, provider, sort: 'createdAt,desc' })
+  useEffect(() => setPage(0), [debouncedSearch, from, to, status, provider, size])
 
   const transactions = data?.content ?? []
 
@@ -41,7 +42,7 @@ const TransactionsCard: React.FC = () => {
       .forEach((t) => totals.set(t.sourceAmount.currency, (totals.get(t.sourceAmount.currency) ?? 0) + Number(t.sourceAmount.amount)))
     printReport({
       title: 'Transferts',
-      scope: [periodLabel(from, to), status && TRANSFER_STATUS_LABELS[status]?.label, debouncedSearch && `Recherche : ${debouncedSearch}`].filter(Boolean).join(' · '),
+      scope: [periodLabel(from, to), status && TRANSFER_STATUS_LABELS[status]?.label, provider && `Fournisseur : ${PROVIDER_LABELS[provider as PayoutProviderCode]}`, debouncedSearch && `Recherche : ${debouncedSearch}`].filter(Boolean).join(' · '),
       total: data?.totalElements,
       columns: [{ label: 'Référence' }, { label: 'Date' }, { label: 'Type' }, { label: 'Client' }, { label: 'Bénéficiaire' }, { label: 'Envoyé', numeric: true }, { label: 'Débité', numeric: true }, { label: 'Reçu', numeric: true }, { label: 'Statut' }],
       rows: transactions.map((t) => [
@@ -68,7 +69,7 @@ const TransactionsCard: React.FC = () => {
             {data && (
               <p className="text-muted mb-0 small">
                 {data.totalElements.toLocaleString('fr-FR')} transfert{data.totalElements > 1 ? 's' : ''}
-                {(debouncedSearch || from || to || status) && ' correspondant aux filtres'}
+                {(debouncedSearch || from || to || status || provider) && ' correspondant aux filtres'}
               </p>
             )}
           </div>
@@ -104,6 +105,7 @@ const TransactionsCard: React.FC = () => {
                   <th>Référence</th>
                   <th>Date</th>
                   <th>Type</th>
+                  <th>Fournisseur</th>
                   <th>Client</th>
                   <th>Bénéficiaire</th>
                   <th>Montant envoyé</th>
@@ -116,7 +118,7 @@ const TransactionsCard: React.FC = () => {
               <tbody>
                 {transactions.length === 0 ? (
                   <tr>
-                    <td colSpan={10} className="text-center text-muted">
+                    <td colSpan={11} className="text-center text-muted">
                       Aucun transfert trouvé.
                     </td>
                   </tr>
@@ -126,6 +128,7 @@ const TransactionsCard: React.FC = () => {
                       <td>{t.reference}</td>
                       <td>{formatDateTime(t.createdAt)}</td>
                       <td>{TRANSFER_KIND_LABELS[t.kind] ?? t.kind}</td>
+                      <td>{PROVIDER_LABELS[t.provider ?? 'WACE']}</td>
                       <td>{t.customer?.displayName || t.senderName || '-'}</td>
                       <td>{t.beneficiaryName || '-'}</td>
                       <td>{formatMoney(t.sourceAmount)}</td>
@@ -193,6 +196,17 @@ const TransactionsCard: React.FC = () => {
                 ))}
               </Form.Select>
             </div>
+            <div className="col-12">
+              <label className="form-label">Fournisseur</label>
+              <Form.Select value={provider} onChange={(e) => setProvider(e.target.value)}>
+                <option value="">Tous</option>
+                {Object.entries(PROVIDER_LABELS).map(([code, label]) => (
+                  <option key={code} value={code}>
+                    {label}
+                  </option>
+                ))}
+              </Form.Select>
+            </div>
           </div>
         </ModalBody>
         <ModalFooter>
@@ -202,6 +216,7 @@ const TransactionsCard: React.FC = () => {
               setFrom('')
               setTo('')
               setStatus('')
+              setProvider('')
               toggleModal()
             }}
           >
